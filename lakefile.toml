@@ -1,47 +1,28 @@
 name = "lean4"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["src"]
+defaultTargets = ["Math", "QFT"]
+allowNonModules = true
 
 [leanOptions]
-pp.unicode.fun = true                 # pretty-prints `fun a ↦ b`
+pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+weak.linter.style.maxHeartbeats = false
 maxSynthPendingDepth = 3
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.32.2"
+rev = "v4.36.0"
 
 [[lean_lib]]
-name = "src"
+name = "Math"
 srcDir = "src"
-roots = [
-    "AnalyticContinuation",
-    "CovariantFields",
-    "DistributionEOW",
-    "Givens",
-    "LWEBasic",
-    "LWESecurity",
-    "Lightcone",
-    "MatrixAnalysis",
-    "MatrixExpS",
-    "Minkowski",
-    "PolarDecomposition",
-    "PolarPlan",
-    "RealGivens",
-    "SCVAnalysis",
-    "SL2CManifold",
-    "Spinor",
-    "VectorBHW",
-    "WightmanFramework",
-    "WickCombinatorics",
-    "FreeFieldWick",
-    "FreeFieldFock",
-    "OSReconstruction",
-    "VacuumTheory",
-    "WightmanBridge",
-    "ScatteringTheory",
-    "PoincareScattering",
-]
+roots = ["Math"]
+
+[[lean_lib]]
+name = "QFT"
+srcDir = "src"
+roots = ["QFT"]

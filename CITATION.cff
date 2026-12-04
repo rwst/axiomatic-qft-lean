@@ -6,18 +6,21 @@ authors:
   - name: "P3r0o0"
 repository-code: "https://github.com/P3r0o0/Axiomatic-Constructive-Quantum-Field-Theory-in-Lean-4"
 url: "https://github.com/P3r0o0/Axiomatic-Constructive-Quantum-Field-Theory-in-Lean-4"
-license: MIT
-date-released: "2026-11-21"
+license: Apache-2.0
+date-released: "2026-12-03"
 abstract: >-
   A machine-checked Lean 4 formalization of 4-dimensional relativistic axiomatic
-  and constructive Quantum Field Theory built on Mathlib (v4.32.2), covering
-  complex Lorentz geometry and Jost's theorem, UV-cutoff-free cone Vladimirov
-  boundary values, general n-dimensional Malgrange-Zerner and distributional
-  Edge-of-the-Wedge theorems, general-spin Bargmann-Hall-Wightman continuation,
-  PCT and unconditional Spin-Statistics theorems, pure-Euclidean all n-point
-  Osterwalder-Schrader reconstruction, relativistic Haag-Ruelle scattering
-  theory, and constructive 4D massive neutral/charged Klein-Gordon and
-  Majorana/charged spin-1/2 Dirac models.
+  and constructive Quantum Field Theory built on Mathlib (v4.36.0), organized
+  into a Mathlib-ready mathematical foundation library (`Math`) and a QFT
+  library (`QFT`). It covers complex Lorentz geometry and Jost's theorem,
+  UV-cutoff-free cone Vladimirov boundary values, general n-dimensional
+  Malgrange-Zerner and distributional Edge-of-the-Wedge theorems, general-spin
+  Bargmann-Hall-Wightman continuation, PCT and unconditional Spin-Statistics
+  theorems, pure-Euclidean all n-point Osterwalder-Schrader reconstruction,
+  relativistic Haag-Ruelle scattering theory with Poincare/CPT covariance,
+  constructive 4D massive neutral/charged Klein-Gordon and Majorana/charged
+  spin-1/2 Dirac models, complete 3-point Kallen-Wightman domain resolution,
+  and constructive 4-point holomorphy envelope hierarchies.
 keywords:
   - "Lean 4"
   - "Mathlib"
@@ -29,4 +32,7 @@ keywords:
   - "Spin-Statistics theorem"
   - "PCT theorem"
   - "Haag-Ruelle scattering"
+  - "several complex variables"
+  - "holomorphy envelopes"
+  - "Kallen-Wightman domain"
   - "formalized mathematics"

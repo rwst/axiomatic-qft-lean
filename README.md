@@ -1,19 +1,20 @@
 ## Axiomatic & Constructive Quantum Field Theory in Lean 4
 
-[![Lean 4](https://img.shields.io/badge/Lean_4-v4.32.2-blue)](https://github.com/leanprover/lean4)
-[![Mathlib](https://img.shields.io/badge/Mathlib-v4.32.2-blue)](https://github.com/leanprover-community/mathlib4)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0-blue)](https://github.com/leanprover/lean4)
+[![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-blue)](https://github.com/leanprover-community/mathlib4)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
-A machine-checked Lean 4 formalization of **4-dimensional relativistic axiomatic and constructive Quantum Field Theory (QFT)** built on [Mathlib](https://github.com/leanprover-community/mathlib4) (`v4.32.2`).
+A machine-checked Lean 4 formalization of **4-dimensional relativistic axiomatic and constructive Quantum Field Theory (QFT)** built on [Mathlib](https://github.com/leanprover-community/mathlib4) (`v4.36.0`), organized cleanly into two Lake libraries: a Mathlib-ready mathematical foundation library (**`Math`**, with zero `QFT` imports) and the relativistic/Euclidean QFT library (**`QFT`**).
 
 Starting from real and complex Minkowski geometry, the spinor double cover $SL(2,\mathbb{C}) \times SL(2,\mathbb{C}) \to SO^+(1,3;\mathbb{C})$, several complex variables, and Schwartz tempered distributions, this library develops:
 
-1. **Complex Lorentz Geometry & Jost's Theorem**: Real and complex Lorentz groups, polar/Cartan/Jordan normal forms, path-connectedness of forward-tube stabilizer orbits, and the equivalence between real Jost points and real points of the extended tube $\mathcal{T}'_n$ ($n > 1$).
-2. **UV-Cutoff-Free Cone Vladimirov Extension & General $n$-Dimensional Edge-of-the-Wedge**: Forward-tube holomorphic extensions for tempered Wightman distributions satisfying the relativistic forward-cone `SpectrumCondition` (with no ultraviolet cutoff), general $N$-dimensional Osgood and Malgrange–Zerner flattened-tube / cross analyticity theorems, general $n$-dimensional continuous and polynomial-growth distributional Edge-of-the-Wedge theorems, and $4n$-dimensional Jost-window continuation.
-3. **General Spinor Bargmann–Hall–Wightman (BHW), Relativistic PCT & Unconditional Spin–Statistics**: Single-valued analytic continuation from $\mathcal{T}_n$ to $\mathcal{T}'_n$ for arbitrary finite-dimensional polynomial representations of $SL(2,\mathbb{C}) \times SL(2,\mathbb{C})$, the distributional PCT theorem, and unconditional general-spin Spin–Statistics ($\eta = \varepsilon$) for arbitrary `(R, S)` with $2\pi$-rotation spin parity $\varepsilon \in \{\pm 1\}$.
-4. **Pure-Euclidean All $n$-Point Osterwalder–Schrader (OS) Reconstruction & Full Euclidean Gluing**: OS GNS Hilbert space and canonical C\*-functional-calculus holomorphic contraction semigroup, multi-time semigroup continuation and pure-Euclidean all $n$-point OS $\to$ Wightman reconstruction from `OSAxioms` + `OSTimeClusterDecomposition` + either `OSDampedFieldBounded` or OS (1975) `OSLinearGrowthCondition` ($E0'$), canonical unitary equivalence $\mathcal{H}_{\mathrm{OS}} \simeq_{\mathbb{C}} \mathcal{H}_W$, and unconditional promotion of relativistic `LocalCommutativity` to `FullEuclidOSAxioms` across $\mathbb{R}^{4n}_{\neq}$.
-5. **Constructive 4D Massive ($m > 0$) Free QFT**: All $n$-point bosonic and fermionic Wick combinatorics, explicit mass-shell tempered Wightman and full non-coincident Euclidean Schwinger families on $L^2$ Fock space, damped field bounds (`K = 3`) and $E0'$ linear growth, pure-Euclidean reconstruction agreement, exponential OS clustering $\mathcal{O}(e^{-m\tau})$, and all-direction Minkowski cluster decomposition (`WightmanAxiomsWithUniqueVacuum`).
-6. **Relativistic Haag–Ruelle Scattering Theory, $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré Covariance, Antiunitary CPT & Euclidean OS Bridge**: Non-Gaussian `IsolatedMassShellData`, `PoincareIsolatedMassShellData`, `EuclidIsolatedMassShellData`, and `EuclidPoincareIsolatedMassShellData` scattering framework, non-stationary phase rapid polynomial tail decay $\mathcal{O}((1 + |t|)^{-N})$, SNAG-free $L^1$ ergodic Hepp vacuum projection, strong Haag–Ruelle convergence $\lim_{t \to \pm\infty} \Psi_{\mathrm{HR}}(t) = \Phi_{\mathrm{in}/\mathrm{out}}$, boost-hyperplane limit invariance via $SL(2,\mathbb{C})$ upper/lower 1-parameter generation, isometric Møller wave operators intertwining full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré and antiunitary CPT ($\Theta \Omega^{\mathrm{out}} = \Omega^{\mathrm{in}} \Theta_{\mathrm{Fock}}$, $\Theta^2 = U(0,-1)$), S-matrix unitarity, Poincaré covariance, and CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$ under `WeakAsymptoticCompleteness`, Pauli exclusion vs. distinct-mode co-occupancy, explicit charged-scalar CPT particle $\leftrightarrow$ antiparticle orthogonal swap and fermionic Kramers sign-flip witnesses, and 4 unconditional $m > 0$ Euclidean scattering models (neutral/charged Klein–Gordon and Majorana/charged spin-1/2 Dirac).
+1. **Complex Lorentz Geometry & Jost's Theorem** (`Math.Lorentz`): Real and complex Lorentz groups, polar/Cartan/Jordan normal forms, path-connectedness of forward-tube stabilizer orbits, and the equivalence between real Jost points and real points of the extended tube $\mathcal{T}'_n$ ($n > 1$).
+2. **UV-Cutoff-Free Cone Vladimirov Extension & General $n$-Dimensional Edge-of-the-Wedge** (`Math.SCV`, `QFT.Wightman`): Forward-tube holomorphic extensions for tempered Wightman distributions satisfying the relativistic forward-cone `SpectrumCondition` (with no ultraviolet cutoff), general $N$-dimensional Osgood and Malgrange–Zerner flattened-tube / cross analyticity theorems, general $n$-dimensional continuous and polynomial-growth distributional Edge-of-the-Wedge theorems, and $4n$-dimensional Jost-window continuation.
+3. **General Spinor Bargmann–Hall–Wightman (BHW), Relativistic PCT & Unconditional Spin–Statistics** (`QFT.Wightman`): Single-valued analytic continuation from $\mathcal{T}_n$ to $\mathcal{T}'_n$ for arbitrary finite-dimensional polynomial representations of $SL(2,\mathbb{C}) \times SL(2,\mathbb{C})$, the distributional PCT theorem, and unconditional general-spin Spin–Statistics ($\eta = \varepsilon$) for arbitrary `(R, S)` with $2\pi$-rotation spin parity $\varepsilon \in \{\pm 1\}$.
+4. **Pure-Euclidean All $n$-Point Osterwalder–Schrader (OS) Reconstruction & Full Euclidean Gluing** (`QFT.OS`): OS GNS Hilbert space and canonical C\*-functional-calculus holomorphic contraction semigroup, multi-time semigroup continuation and pure-Euclidean all $n$-point OS $\to$ Wightman reconstruction from `OSAxioms` + `OSTimeClusterDecomposition` + either `OSDampedFieldBounded` or OS (1975) `OSLinearGrowthCondition` ($E0'$), canonical unitary equivalence $\mathcal{H}_{\mathrm{OS}} \simeq_{\mathbb{C}} \mathcal{H}_W$, and unconditional promotion of relativistic `LocalCommutativity` to `FullEuclidOSAxioms` across $\mathbb{R}^{4n}_{\neq}$.
+5. **Constructive 4D Massive ($m > 0$) Free QFT** (`QFT.FreeField`): All $n$-point bosonic and fermionic Wick combinatorics, explicit mass-shell tempered Wightman and full non-coincident Euclidean Schwinger families on $L^2$ Fock space, damped field bounds (`K = 3`) and $E0'$ linear growth, pure-Euclidean reconstruction agreement, exponential OS clustering $\mathcal{O}(e^{-m\tau})$, and all-direction Minkowski cluster decomposition (`WightmanAxiomsWithUniqueVacuum`).
+6. **Relativistic Haag–Ruelle Scattering Theory, $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré Covariance, Antiunitary CPT & Euclidean OS Bridge** (`QFT.Scattering`): Non-Gaussian `IsolatedMassShellData`, `PoincareIsolatedMassShellData`, `EuclidIsolatedMassShellData`, and `EuclidPoincareIsolatedMassShellData` scattering framework, non-stationary phase rapid polynomial tail decay $\mathcal{O}((1 + |t|)^{-N})$, SNAG-free $L^1$ ergodic Hepp vacuum projection, strong Haag–Ruelle convergence $\lim_{t \to \pm\infty} \Psi_{\mathrm{HR}}(t) = \Phi_{\mathrm{in}/\mathrm{out}}$, boost-hyperplane limit invariance via $SL(2,\mathbb{C})$ upper/lower 1-parameter generation, isometric Møller wave operators intertwining full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré and antiunitary CPT ($\Theta \Omega^{\mathrm{out}} = \Omega^{\mathrm{in}} \Theta_{\mathrm{Fock}}$, $\Theta^2 = U(0,-1)$), S-matrix unitarity, Poincaré covariance, and CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$ under `WeakAsymptoticCompleteness`, Pauli exclusion vs. distinct-mode co-occupancy, explicit charged-scalar CPT particle $\leftrightarrow$ antiparticle orthogonal swap and fermionic Kramers sign-flip witnesses, and 4 unconditional $m > 0$ Euclidean scattering models (neutral/charged Klein–Gordon and Majorana/charged spin-1/2 Dirac).
+7. **Holomorphy Envelopes & Constructive Källén–Wightman Continuation** (`QFT.Envelope`): Complete resolution of the 3-point Källén–Wightman (KW58) holomorphy envelope — proving univalence and maximality of `kw58Domain3` and `kw58ConfigDomain3` (including equivalence with the Bros–Epstein–Glaser Riemann sheaf envelope `IsRiemannEnvelopeOfHolomorphy` and unique continuation of `totallySpacelike 3`) via `m6_threePoint_kw58_full_resolution` — together with a constructive 8-level strict 4-point envelope hierarchy reaching Patch D (`±29π/100`, `m9ConfigExtDomain4 ⊂ invariantMap4 ⁻¹' kw4OuterDomain4`) with $SL(2,\mathbb{C}) \times SL(2,\mathbb{C})$, permutation, and PCT covariance (`nPoint_wightman_envelope_milestone9`).
 
 ---
 
@@ -36,143 +37,98 @@ Formalizing infinite-dimensional functional analysis and axiomatic QFT carries s
 
 | Metric | Verified Value | Details |
 | :--- | :---: | :--- |
-| **Lean 4 / Mathlib Toolchain** | `v4.32.2` | `leanprover/lean4:v4.32.2` with `mathlib` `v4.32.2` |
-| **QFT & Analysis Modules** | **24 files** | Located in `src/` (see [Section 2](#2-architecture--module-dependency-graph); excludes standalone `src/LWEBasic.lean`) |
-| **Total Lines of Lean 4** | **173,839 lines** | Comment-free, linter-clean (`weak.linter.mathlibStandardSet = true`) |
-| **Top-Level Declarations** | **8,936** | `2,472` `theorem`, `4,683` `lemma`, `1,626` `def`, `55` `abbrev`, `38` `structure`, `57` `instance`, `5` `inductive` |
+| **Lean 4 / Mathlib Toolchain** | `v4.36.0` | `leanprover/lean4:v4.36.0` with `mathlib` `v4.36.0` |
+| **Lake Libraries & Modules** | **201 files** (`47` `Math` + `154` `QFT`) | `src/Math/` (`Math.Lorentz`, `Math.SCV`, zero `QFT` imports) and `src/QFT/` (`Wightman`, `OS`, `FreeField`, `Scattering`, `Envelope`) |
+| **Total Lines of Lean 4** | **356,302 lines** | Comment-free, linter-clean (`weak.linter.mathlibStandardSet = true`) |
+| **Top-Level Declarations** | **15,273** | `3,222` `theorem`, `8,694` `lemma`, `3,142` `def`, `70` `abbrev`, `64` `structure`, `74` `instance`, `7` `inductive` |
 | **`sorry` / `admit` / Custom `axiom`** | **0** | Mechanically checked by the Lean 4 kernel (reproducible via `#print axioms` in [Section 8](#8-build-instructions-axiom-verification--literature-cross-reference)) |
-| **`unsafe` / `opaque` / Metaprogramming Bypasses** | **0** | Purely logical definitions and proofs; independently verifiable in a fresh `lake build` |
+| **`unsafe` / `opaque` / Metaprogramming Bypasses** | **0** | Purely logical definitions and proofs; independently verifiable in a fresh `lake build Math QFT` |
 | **Permitted Kernel Axioms** | **Standard 3 only** | Every audited theorem depends exclusively on `[propext, Classical.choice, Quot.sound]` |
-| **Automated Vacuity & AST Checks** | **0 flagged (`0` unused `Prop`s)** | `MetaM` AST audits confirm `0` unused `Prop` parameters across `ScatteringTheory.lean` and `PoincareScattering.lean` and `0` disguised `rfl` tautologies in `ScatteringTheory.lean` |
+| **Automated Vacuity & AST Checks** | **0 flagged (`0` unused `Prop`s)** | `MetaM` AST audits confirm `0` unused `Prop` parameters across `QFT.Scattering.HaagRuelle` and `QFT.Scattering.Poincare`, and `0` disguised `rfl` tautologies in Haag–Ruelle scattering |
 | **Concrete 4D $m > 0$ Models** | **4 scattering models** | Neutral Klein–Gordon ($\nu = 1, \eta = +1$), charged Klein–Gordon ($\nu = 2, \eta = +1$), 4-component Majorana–Dirac ($\nu = 2, \eta = -1$), and charged spin-1/2 Dirac ($\nu = 4, \eta = -1$) |
 
 > [!NOTE]
 > **Scope of Verification (Kernel Guarantees vs. Independent Semantic Audit)**:
 > - **Kernel-Guaranteed**: The absence of `sorry` (`sorryAx`), custom `axiom` declarations, `unsafe`, and `opaque` is checked mechanically by the Lean 4 kernel; anyone can reproduce these checks via the `#print axioms` commands in [Section 8](#8-build-instructions-axiom-verification--literature-cross-reference).
-> - **Subject to Independent Verification**: While automated kernel/`MetaM` checks and explicit 4D $m > 0$ model instantiations uncovered no vacuous positive theorems or specification collapses within the audited scope, no automated check can rule out subtle semantic vacuity or definition mismatches across all 8,900+ declarations. Independent mathematical review of [Section 3](#3-core-mathematical-definitions-verbatim-lean-4) and [Section 4](#4-main-formalized-theorems-verbatim-lean-4) is encouraged.
+> - **Subject to Independent Verification**: While automated kernel/`MetaM` checks and explicit 4D $m > 0$ model instantiations uncovered no vacuous positive theorems or specification collapses within the audited scope, no automated check can rule out subtle semantic vacuity or definition mismatches across all 15,200+ declarations. Independent mathematical review of [Section 3](#3-core-mathematical-definitions-verbatim-lean-4) and [Section 4](#4-main-formalized-theorems-verbatim-lean-4) is encouraged.
 
 ---
 
 ## 2. Architecture & Module Dependency Graph
 
-The 24 QFT and analysis modules are organized into six mathematical layers (`A --> B` means `B` imports `A`).
+The 201 source files (`356,302` lines) are organized into two independent Lake libraries (`Math` and `QFT`, with `Math` importing zero `QFT` modules and capped at `≤ 1,495` lines per file for Mathlib upstreamability) spanning seven mathematical layers (`A --> B` means `B` imports `A`).
 
 ```mermaid
 flowchart TD
-  subgraph Layer1["Layer I: Minkowski, Spinors & Complex Lorentz Geometry (17,302 lines)"]
-    Mink["Minkowski.lean (958)"]
-    Giv["Givens.lean (1,405)"]
-    RGiv["RealGivens.lean (537)"]
-    Spin["Spinor.lean (1,506)"]
-    SL2M["SL2CManifold.lean (805)"]
-    MatA["MatrixAnalysis.lean (2,578)"]
-    MatE["MatrixExpS.lean (573)"]
-    PPlan["PolarPlan.lean (3,253)"]
-    LC["Lightcone.lean (2,360)"]
-    Polar["PolarDecomposition.lean (3,327)"]
+  subgraph MathLib["Library A: Math (47 files, 41,076 lines — Mathlib-ready, 0 QFT imports)"]
+    subgraph Layer1["Layer I: Math.Lorentz — Minkowski, Spinors & Complex Lorentz Geometry (20 files, 16,975L)"]
+      Mink["Minkowski / Givens / RealGivens / Spinor / SL2CManifold"]
+      MatA["MatrixAnalysis (2) / MatrixExp"]
+      LC["Lightcone (2) / PolarPlan & PolarDecomposition (Polar/, 6)"]
+    end
+    subgraph Layer2["Layer II: Math.SCV — Several Complex Variables & Distributional EOW (26 files, 24,087L)"]
+      SCV["SCV.Analysis (14) & SCV.DistributionEOW (6)"]
+      HE["SCV.HolomorphicExtension & SCV.Frechet (2)"]
+    end
   end
 
-  subgraph Layer2["Layer II: SCV, Malgrange–Zerner & General n-D Distributional EOW (22,932 lines)"]
-    SCV["SCVAnalysis.lean (15,093)"]
-    DEOW["DistributionEOW.lean (6,298)"]
-    AC["AnalyticContinuation.lean (1,541)"]
+  subgraph QFTLib["Library B: QFT (154 files, 315,226 lines — Axiomatic & Constructive QFT)"]
+    subgraph Layer3["Layer III: QFT.Wightman — Wightman, Cone Vladimirov, BHW & Spin–Statistics (12 files, 22,059L)"]
+      Cov["CovariantFields & ExtendedTube"]
+      WF["Framework (5) & BHW (3)"]
+    end
+    subgraph Layer4["Layer IV: QFT.OS — Pure-Euclidean All-n OS Reconstruction & Gluing (32 files, 72,710L)"]
+      OSR["Reconstruction (13) & Vacuum (5)"]
+      WB["Bridge (11)"]
+    end
+    subgraph Layer5["Layer V: QFT.FreeField — Wick Combinatorics & 4D m > 0 Free QFT (7 files, 15,330L)"]
+      Wick["WickCombinatorics & WickConstruction"]
+      FFF["Fock (4)"]
+    end
+    subgraph Layer6["Layer VI: QFT.Scattering — Relativistic Haag–Ruelle, Poincaré/CPT & OS Bridge (13 files, 26,419L)"]
+      HR["HaagRuelle (7)"]
+      PS["Poincare (4)"]
+    end
+    subgraph Layer7["Layer VII: QFT.Envelope — n-Point Holomorphy Envelopes & KW Continuation (89 files, 178,663L)"]
+      ECore["Envelope.Core (18)"]
+      E3["Envelope.ThreePoint (36)"]
+      E4["Envelope.FourPoint (34)"]
+      EMain["Envelope.Main"]
+    end
   end
 
-  subgraph Layer3["Layer III: Wightman Distributions, Cone Vladimirov & BHW/PCT/Spin–Statistics (20,343 lines)"]
-    Cov["CovariantFields.lean (245)"]
-    WF["WightmanFramework.lean (13,174)"]
-    VBHW["VectorBHW.lean (6,924)"]
-  end
-
-  subgraph Layer4["Layer IV: Pure-Euclidean All-n OS Reconstruction, Vacuum Theory & Full Euclidean Domain (71,814 lines)"]
-    OSR["OSReconstruction.lean (31,239)"]
-    Vac["VacuumTheory.lean (13,346)"]
-    WB["WightmanBridge.lean (27,229)"]
-  end
-
-  subgraph Layer5["Layer V: Wick Combinatorics & 4D m > 0 Free QFT (15,235 lines)"]
-    Wick["WickCombinatorics.lean (2,142)"]
-    FFW["FreeFieldWick.lean (3,116)"]
-    FFF["FreeFieldFock.lean (9,977)"]
-  end
-
-  subgraph Layer6["Layer VI: Relativistic Haag–Ruelle Scattering, Poincaré/CPT & Euclidean Bridge (26,213 lines)"]
-    ST["ScatteringTheory.lean (17,248)"]
-    PS["PoincareScattering.lean (8,965)"]
-  end
-
-  Mink --> Giv --> Spin --> SL2M
-  Mink --> RGiv --> Polar
-  Spin --> MatA --> MatE --> PPlan --> Polar
-  Mink --> LC --> Polar
-  SCV --> DEOW --> VBHW
-  Polar --> AC
-  SL2M --> AC
-  SCV --> AC --> VBHW
+  Mink --> MatA --> LC --> HE
+  Mink --> LC
+  SCV --> HE --> WF
   MatA --> Cov --> WF
-  LC --> WF --> VBHW
-  WF --> Wick --> FFW
-  VBHW --> OSR --> Vac --> WB --> FFF
-  Vac --> FFW --> FFF
-  WB --> ST
-  FFF --> ST --> PS
+  LC --> WF
+  WF --> Wick --> FFF
+  WF --> OSR --> WB --> FFF
+  WB --> HR
+  FFF --> HR --> PS
+  WF --> ECore --> E3 --> EMain
+  FFF --> ECore --> E4 --> EMain
+  E3 --> E4
 ```
 
 ### Complete Module Inventory
 
-#### Layer I: Minkowski Geometry, $SL(2,\mathbb{C})$ Spinors & Complex Lorentz Polar Decomposition (`17,302` lines)
+#### Library A: `Math` — Pure Mathematical Foundations (`47` files, `41,076` lines; max `1,495` lines/file)
 
-| Module | Lines | Mathematical Scope |
-| :--- | ---: | :--- |
-| `src/Minkowski.lean` | 958 | Signature $(+,-,-,-)$ real/complex Minkowski metrics, lightcones, Lorentz groups, tubes $\mathcal{T}_n, \mathcal{T}'_n$, and Jost points. |
-| `src/Givens.lean` | 1,405 | Complex Givens rotations and elementary $SL(2,\mathbb{C})$ / $SO(4,\mathbb{C})$ matrix factorizations. |
-| `src/RealGivens.lean` | 537 | Real orthogonal Givens reductions and $SO(3)$ / $SO^+(1,3)$ boost-rotation decompositions. |
-| `src/Spinor.lean` | 1,506 | Pauli $2 \times 2$ 4-vector encoding and double-cover surjection `spinorPhi : SL(2,ℂ) × SL(2,ℂ) →* SO⁺(1,3;ℂ)`. |
-| `src/SL2CManifold.lean` | 805 | Complex Lie-manifold topology, path-connectedness, and holomorphic chart structure of $SL(2,\mathbb{C})$. |
-| `src/MatrixAnalysis.lean` | 2,578 | Matrix norms, spectral/Jordan analysis, convergent power series, and complex orthogonal Lie algebra bounds. |
-| `src/MatrixExpS.lean` | 573 | Exponential map for complex skew-Minkowski generators and determinant/metric preservation. |
-| `src/PolarPlan.lean` | 3,253 | Complex Lorentz polar/Cartan decompositions $\Lambda = R \exp(i B)$ and canonical generator normal forms. |
-| `src/Lightcone.lean` | 2,360 | Hahn–Banach separation of Jost convex hulls from $V^+$, complex boost into $\mathcal{T}_n$, and Jost's Theorem. |
-| `src/PolarDecomposition.lean` | 3,327 | Path-connectedness of complex Lorentz stabilizer orbit domains for single-valued BHW continuation. |
+- **Layer I (`Math.Lorentz` — `20` files, `16,975` lines)**: Signature $(+,-,-,-)$ real/complex Minkowski metrics and tubes (`Math.Lorentz.Minkowski`, `926`), complex/real Givens factorizations (`Givens.lean`, `1,459`; `RealGivens.lean`, `552`), $SL(2,\mathbb{C}) \times SL(2,\mathbb{C}) \to SO^+(1,3;\mathbb{C})$ spinor double cover (`Spinor.lean`, `1,495`; `SL2CManifold.lean`, `777`), matrix spectral/Jordan analysis (`MatrixAnalysis/CartanCore.lean`, `JordanNormal.lean`, `MatrixExp.lean`), Hahn–Banach Jost convex separation & Jost's theorem (`Lightcone/Cone.lean`, `ComplexBoost.lean`), and complex Lorentz polar/Cartan homotopy & stabilizer orbit path-connectedness (`Polar/`, 6 files under `Math.Lorentz.PolarPlan` and `Math.Lorentz.PolarDecomposition`).
+- **Layer II (`Math.SCV` — `26` files, `24,087` lines)**: Polydisc Cauchy formulas, $N$-D Osgood lemma, $N$-D Malgrange–Zerner flattened-tube & cross analyticity, 2D L-shaped Bochner tube theorem, and general $n$-D analytic Edge-of-the-Wedge (`Analysis/`, 14 files, `15,620` lines); test functions $\mathcal{D}(\Omega)$, distributions $\mathcal{D}'(\Omega,\mathbb{C})$, and general $n$-D continuous & tempered distributional Edge-of-the-Wedge (`DistributionEOW/`, 6 files, `6,424` lines); domain-of-holomorphy/continuation primitives lifted cleanly from QFT (`HolomorphicExtension.lean`, `205`); and Fréchet-space SCV extension theory (`Frechet/Basic.lean`, `Extension.lean`).
+- **Umbrella (`src/Math.lean`, `14` lines)**: Re-exports the entire `Math` library cleanly.
 
-#### Layer II: Several Complex Variables, Malgrange–Zerner & Distributional Edge-of-the-Wedge (`22,932` lines)
+#### Library B: `QFT` — Axiomatic, Constructive & Holomorphy-Envelope QFT (`154` files, `315,226` lines)
 
-| Module | Lines | Mathematical Scope |
-| :--- | ---: | :--- |
-| `src/SCVAnalysis.lean` | 15,093 | Polydisc Cauchy formulas, $N$-D Osgood lemma, $N$-D Malgrange–Zerner flattened-tube & local cross analyticity, 2D L-shaped Bochner tube theorem, and general $n$-D analytic Edge-of-the-Wedge theorems. |
-| `src/DistributionEOW.lean` | 6,298 | Test functions $\mathcal{D}(\Omega)$, distributions $\mathcal{D}'(\Omega,\mathbb{C})$, polynomial tube growth, and general $n$-D continuous & tempered distributional Edge-of-the-Wedge theorems via cone-ODE antiderivatives. |
-| `src/AnalyticContinuation.lean` | 1,541 | Scalar Bargmann–Hall–Wightman continuation from $\mathcal{T}_n$ to $\mathcal{T}'_n$ along path-connected complex Lorentz orbits. |
-
-#### Layer III: Tempered Wightman Distributions, Cone Vladimirov & Spinor BHW/PCT/Spin–Statistics (`20,343` lines)
-
-| Module | Lines | Mathematical Scope |
-| :--- | ---: | :--- |
-| `src/CovariantFields.lean` | 245 | Polynomial spinor representations `HolomorphicLorentzRep ι`, $2\pi$-rotation spin parity `HasSpinParity`, and `PoincareCovariant`. |
-| `src/WightmanFramework.lean` | 13,174 | Tempered `WightmanFamily`, `SpectrumCondition`, `LocalCommutativity` $\implies$ `WeakLocality`, `Positivity`, UV-cutoff-free `coneVladimirovTubeExtension`, and 2-point split-product Schwartz density. |
-| `src/VectorBHW.lean` | 6,924 | General spinor BHW continuation, distributional PCT theorem, chiral Weyl star no-go, unconditional general-spin Spin–Statistics, and $4n$-D Jost-window EOW continuation. |
-
-#### Layer IV: Pure-Euclidean All $n$-Point OS Reconstruction, Vacuum Theory & Full Euclidean Domain (`71,814` lines)
-
-| Module | Lines | Mathematical Scope |
-| :--- | ---: | :--- |
-| `src/OSReconstruction.lean` | 31,239 | `OSAxioms` (`orderedEuclidN n`) & `FullEuclidOSAxioms` (`nonCoincidentEuclidN n`), canonical C\*-functional-calculus contraction semigroup, `OSDampedFieldBounded` & `OSLinearGrowthCondition` ($E0'$), multi-time holomorphic continuation `osMultiTimeH`, $SO(4) \times S_n$ covering, unconditional relativistic-to-Euclidean gluing, and OS Spin–Statistics/uniqueness. |
-| `src/VacuumTheory.lean` | 13,346 | Equivalence `tubePCT_iff_weakLocality`, fixed-momentum symmetry-breaking counterexamples (`fourMomentumW/S`), concrete `OSDampedFieldBounded` witnesses, and massive two-point propagator analysis. |
-| `src/WightmanBridge.lean` | 27,229 | Bundled `WightmanAxioms` / `WightmanAxiomsWithUniqueVacuum`, canonical Laplace unitary equivalence $\mathcal{H}_{\mathrm{OS}} \simeq_{\mathbb{C}} \mathcal{H}_W$, constructive OS $\to$ Wightman `Positivity`, and pure-Euclidean all $n$-point OS $\to$ Wightman reconstruction from `OSDampedFieldBounded` or `OSLinearGrowthCondition`. |
-
-#### Layer V: Wick Combinatorics & 4D $m > 0$ Constructive Free QFT on $L^2$ Fock Space (`15,235` lines)
-
-| Module | Lines | Mathematical Scope |
-| :--- | ---: | :--- |
-| `src/WickCombinatorics.lean` | 2,142 | Complete/partial chord pairings, `concatRev` cut factorization, fermionic crossing parity `cross_concatRev`, and $S_n$-permutation covariance of Wick sums. |
-| `src/FreeFieldWick.lean` | 3,116 | Positive-energy mass-shell measures ($m > 0$), all $n$-point neutral/Majorana Klein–Gordon and Dirac Wightman/Schwinger families, `LocalCommutativity`, equal-time non-vanishing witnesses, and `¬ ZeroMomentumSpectrumCondition`. |
-| `src/FreeFieldFock.lean` | 9,977 | Direct-sum $L^2$ Fock space `FockHilbert ν`, Wightman `Positivity` & `OSReflectionPositive`, exponential OS clustering $e^{-m\tau}$, Fock damped bounds (`K = 3`), `OSLinearGrowthCondition`, pure-Euclidean reconstruction agreement, and `freeKG/Dirac_grand_master`. |
-
-#### Layer VI: Relativistic Haag–Ruelle Scattering, Poincaré/CPT & Euclidean Bridge (`26,213` lines)
-
-| Module | Lines | Mathematical Scope |
-| :--- | ---: | :--- |
-| `src/ScatteringTheory.lean` | 17,248 | `VelocityDisjoint` $C_c^\infty(\mathbb{R}^3)$ wavepackets, non-stationary phase rapid tail decay $\mathcal{O}((1+\|t\|)^{-N})$, `IsolatedMassShellData` & `EuclidIsolatedMassShellData`, SNAG-free $L^1$ ergodic Hepp vacuum projection, strong Haag–Ruelle convergence, $\eta$-symmetrized Fock space `SymmFockHilbert ν η`, isometric Møller wave operators & S-matrix unitarity, Pauli exclusion vs. distinct-mode co-occupancy, and 4 unconditional $m > 0$ scattering models (neutral/charged KG & Majorana/charged Dirac). |
-| `src/PoincareScattering.lean` | 8,965 | Unitary $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré and antiunitary PCT operators on Wightman GNS (`wightmanPoincareEquiv`, `wightmanPCTEquiv`), symmetrized Fock space (`symmFockPoincareEquiv`, `symmFockPCTEquiv`), and OS Hilbert space (`osPoincareEquiv`, `osPCTEquiv`), intrinsic mode-space Wigner transition matrices, $SL(2,\mathbb{C})$ upper/lower 1-parameter generation & boost-hyperplane Haag–Ruelle limit invariance, `PoincareIsolatedMassShellData` & `EuclidPoincareIsolatedMassShellData`, S-matrix Poincaré covariance & CPT reciprocity $\Theta^{-1} S \Theta = S^\dagger$, Kramers $\Theta^2 = U(0,-1)$, charged-scalar CPT particle $\leftrightarrow$ antiparticle swap witness, and 4 unconditional $m > 0$ Euclidean Poincaré/CPT master theorems. |
+| Layer / Barrel | Submodules / Counts | Lines | Mathematical Scope |
+| :--- | :--- | ---: | :--- |
+| **Layer III: `QFT.Wightman`** | `CovariantFields`, `ExtendedTube`, `Framework` (5), `BHW` (3) | 22,059 | Holomorphic spinor reps, tempered `WightmanFamily`, `SpectrumCondition`, `LocalCommutativity`, UV-cutoff-free `coneVladimirovTubeExtension`, scalar & spinor BHW continuation (`T_n → T'_n`), distributional PCT theorem, chiral Weyl star no-go, unconditional general-spin Spin–Statistics, and $4n$-D Jost-window EOW. |
+| **Layer IV: `QFT.OS`** | `Reconstruction` (13), `Vacuum` (5), `Bridge` (11) | 72,710 | `OSAxioms` (`orderedEuclidN n`) & `FullEuclidOSAxioms` (`nonCoincidentEuclidN n`), C\*-functional-calculus contraction semigroup, `OSDampedFieldBounded` & $E0'$ `OSLinearGrowthCondition`, `osMultiTimeH`, $SO(4) \times S_n$ covering, relativistic-to-Euclidean gluing, OS Spin–Statistics/uniqueness, `tubePCT_iff_weakLocality`, canonical Laplace unitary equivalence $\mathcal{H}_{\mathrm{OS}} \simeq_{\mathbb{C}} \mathcal{H}_W$, and pure-Euclidean all $n$-point OS $\to$ Wightman reconstruction. |
+| **Layer V: `QFT.FreeField`** | `WickCombinatorics`, `WickConstruction`, `Fock` (4) | 15,330 | Bosonic/fermionic chord pairings & crossing parity, 4D $m > 0$ free Klein–Gordon & Dirac Wightman/Schwinger families, direct-sum $L^2$ Fock space, exponential OS clustering $e^{-m\tau}$, `OSLinearGrowthCondition` / damped bounds (`K = 3`), pure-OS reconstruction agreement, and `freeKG/Dirac_grand_master`. |
+| **Layer VI: `QFT.Scattering`** | `HaagRuelle` (7), `Poincare` (4) | 26,419 | `VelocityDisjoint` $C_c^\infty(\mathbb{R}^3)$ wavepackets, rapid non-stationary phase decay, SNAG-free $L^1$ ergodic Hepp vacuum projection, strong Haag–Ruelle convergence, $\eta$-symmetrized Fock space, isometric Møller wave operators & S-matrix unitarity, unitary $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré & antiunitary CPT intertwining, boost-hyperplane invariance, S-matrix CPT reciprocity, Kramers $\Theta^2 = U(0,-1)$, and 4 unconditional 4D $m > 0$ Euclidean scattering models. |
+| **Layer VII: `QFT.Envelope`** | `Core` (18), `ThreePoint` (36), `FourPoint` (34), `Main` | 178,663 | Sheaf & Bros–Epstein–Glaser Riemann envelopes (`Core/`), complete 3-point KW58 univalent holomorphy domain & maximality resolution (`ThreePoint/`, `m6_threePoint_kw58_full_resolution`), and constructive 4-point 8-level strict envelope hierarchy up to Patch D (`±29π/100`) with sharded polynomial certificates (`FourPoint/PatchD/CertData{1,2,3}`), outer domain bounds (`OuterDomain`), $SL(2,\mathbb{C})\times SL(2,\mathbb{C})$/permutation/PCT covariance, and `nPoint_wightman_envelope_milestone9` (`Main.lean`). |
+| **Umbrella (`src/QFT.lean`)** | Imports all Layers III–VII | 45 | Single umbrella entry point for the full `QFT` library. |
 
 ---
 
@@ -180,7 +136,7 @@ flowchart TD
 
 To make the mathematical specifications completely transparent—without paraphrasing—all primary definitions below are reproduced verbatim from `src/`.
 
-### 3.1 Minkowski Geometry, Complex Tubes & Jost Points (`Minkowski.lean`)
+### 3.1 Minkowski Geometry, Complex Tubes & Jost Points (`Math.Lorentz.Minkowski`)
 
 Spacetime points are modeled as `Fin 4 → ℝ` (and complexified spacetime as `Fin 4 → ℂ`) with signature $(+,-,-,-)$ inner product $x \cdot y = x^0 y^0 - x^1 y^1 - x^2 y^2 - x^3 y^3$. The forward tube $\mathcal{T}_n$ requires every successive difference $z_i - z_{i+1}$ to have its negated imaginary part in the open forward lightcone $V^+$:
 
@@ -211,7 +167,7 @@ def jost_points_n (n : ℕ) : Set (Fin n → Fin 4 → ℝ) :=
   { x | ∀ v ∈ jost_convex_hull n x, is_spacelike v }
 ```
 
-### 3.2 Holomorphic Spinor Representations & Star Structures (`CovariantFields.lean`, `WightmanFramework.lean`)
+### 3.2 Holomorphic Spinor Representations & Star Structures (`QFT.Wightman.CovariantFields`, `QFT.Wightman.Framework`)
 
 Spinor/tensor multiplets indexed by a finite type `ι` carry a polynomial representation $\sigma : SL(2,\mathbb{C}) \times SL(2,\mathbb{C}) \to \mathrm{Mat}_{\iota \times \iota}(\mathbb{C})$; restricting along $A \mapsto (A, \overline{A})$ yields the physical real representation `R.rep`:
 
@@ -248,7 +204,7 @@ structure StarStructure (R : HolomorphicLorentzRep ι) where
 
 Concrete instances include `trivialRep` (scalars, $\iota = \mathrm{Unit}$), `stdRep` (4-vectors, $\iota = \mathrm{Fin}\ 4$), `leftWeylRep` / `rightWeylRep` (2-component Weyl spinors), `diracRep` / `diracStarStructure` (4-component $(1/2,0) \oplus (0,1/2)$ bispinors with off-diagonal $C = \gamma^0$), and 2-copy direct sums `chargedKGRep` / `chargedDiracRep`.
 
-### 3.3 Tempered Wightman Distributions, Spectrum, Locality, Positivity & Tube Extensions (`WightmanFramework.lean`, `VectorBHW.lean`)
+### 3.3 Tempered Wightman Distributions, Spectrum, Locality, Positivity & Tube Extensions (`QFT.Wightman.Framework`, `QFT.Wightman.BHW`)
 
 An $n$-point Wightman function is a Mathlib `TemperedDistribution` (`SchwartzMap (Fin n → Fin 4 → ℝ) ℂ →L[ℂ] ℂ`). `SpectrumCondition` asserts $W_n(f) = 0$ whenever the Minkowski Fourier transform of $f$ vanishes on a neighborhood of the joint forward-cone spectral region $\sum_i p_i = 0$, $\sum_{i \le k} p_i \in \overline{V^+}$:
 
@@ -330,7 +286,7 @@ def WightmanPCT (η : ℂ) (R : HolomorphicLorentzRep ι) (W : WightmanFamily ι
         ∑ β : Fin n → ι, (∏ i, R.σ (-1, 1) (α i) (β i)) * W n (β ∘ Fin.rev) f'
 ```
 
-### 3.4 Bundled Relativistic Wightman Axiom Systems (`WightmanBridge.lean`)
+### 3.4 Bundled Relativistic Wightman Axiom Systems (`QFT.OS.Bridge`)
 
 `WightmanAxioms` and `WightmanAxiomsWithUniqueVacuum` (`ForwardConeSpectrumCondition := SpectrumCondition`) bundle GNS Hilbert spaces, cyclic vacua, all-direction cluster decomposition ($\forall a \neq 0$), and uniqueness of translation-invariant vectors:
 
@@ -357,7 +313,7 @@ structure WightmanAxiomsWithUniqueVacuum
       (wightmanTranslationInvariant_of_poincare R poincare)
 ```
 
-### 3.5 Time-Ordered & Full Non-Coincident Euclidean Osterwalder–Schrader Axioms (`OSReconstruction.lean`)
+### 3.5 Time-Ordered & Full Non-Coincident Euclidean Osterwalder–Schrader Axioms (`QFT.OS.Reconstruction`)
 
 `OSAxioms` on strictly time-ordered points (`orderedEuclidN n`) and `FullEuclidOSAxioms` across all pairwise non-coincident Euclidean points $\mathbb{R}^{4n}_{\neq}$ (`nonCoincidentEuclidN n`), together with clustering and growth conditions (`OSDampedFieldBounded` and OS 1975 `OSLinearGrowthCondition` $E0'$):
 
@@ -441,7 +397,7 @@ def OSLinearGrowthCondition (𝒮 : SchwingerFamily ι) : Prop :=
             (1 + (x ⟨k.val + 1, by omega⟩ 0 - x ⟨k.val, by omega⟩ 0)⁻¹) ^ M
 ```
 
-### 3.6 Wick Pairings, $L^2$ Fock Space & 4D $m > 0$ Free Fields (`WickCombinatorics.lean`, `FreeFieldWick.lean`, `FreeFieldFock.lean`)
+### 3.6 Wick Pairings, $L^2$ Fock Space & 4D $m > 0$ Free Fields (`QFT.FreeField.WickCombinatorics`, `QFT.FreeField.WickConstruction`, `QFT.FreeField.Fock`)
 
 Complete chord pairings (`ChordPairing n`), $t = 0$ cut factorizations (`PartialPairing n r`), direct-sum $L^2$ Fock spaces `FockHilbert ν`, and 4D $m > 0$ Wightman/Schwinger families:
 
@@ -483,7 +439,7 @@ noncomputable def freeDiracFullS (m : ℝ) (hm : 0 < m) :
   wickMassShellFullS diracRep m hm (-1) (diracMassShellCoeff m) (diracMassShellCoeff_data hm)
 ```
 
-### 3.7 Isolated Mass-Shell Axioms, Poincaré/CPT Data, Haag–Ruelle Wave Operators, S-Matrix & Euclidean Scattering Bridge (`ScatteringTheory.lean`, `PoincareScattering.lean`)
+### 3.7 Isolated Mass-Shell Axioms, Poincaré/CPT Data, Haag–Ruelle Wave Operators, S-Matrix & Euclidean Scattering Bridge (`QFT.Scattering.HaagRuelle`, `QFT.Scattering.Poincare`)
 
 Compactly supported $C_c^\infty(\mathbb{R}^3)$ wavepackets (`SmoothWavepacket`), `VelocityDisjoint` separation, interacting-compatible `IsolatedMassShellData` with continuum threshold $M > m$, $\eta$-symmetrized Fock space `SymmFockHilbert ν η`, S-matrix `scatteringOperatorCLM`, `EuclidIsolatedMassShellData`, and their Poincaré/Wigner upgrades `PoincareIsolatedMassShellData` and `EuclidPoincareIsolatedMassShellData`:
 
@@ -601,7 +557,7 @@ structure EuclidPoincareIsolatedMassShellData {ι : Type*} [Fintype ι] [Decidab
 
 ### 4.1 Complex Lorentz Geometry, Orbit Path-Connectedness & Jost's Theorem
 
-- **Jost's Theorem** (`src/Lightcone.lean`) & **Path-Connectedness of Complex Lorentz Stabilizer Orbits** (`src/PolarDecomposition.lean`): Real Jost configurations coincide with real points of $\mathcal{T}'_n$ ($n > 1$), and $\{\Lambda \in SO^+(1,3;\mathbb{C}) \mid \Lambda \cdot z \in \mathcal{T}_n\}$ is path-connected for every $z \in \mathcal{T}_n$.
+- **Jost's Theorem** (`Math.Lorentz.Lightcone`) & **Path-Connectedness of Complex Lorentz Stabilizer Orbits** (`Math.Lorentz.PolarDecomposition`): Real Jost configurations coincide with real points of $\mathcal{T}'_n$ ($n > 1$), and $\{\Lambda \in SO^+(1,3;\mathbb{C}) \mid \Lambda \cdot z \in \mathcal{T}_n\}$ is path-connected for every $z \in \mathcal{T}_n$.
 
 ```lean
 theorem jost_theorem (n : ℕ) (x : Fin n → Fin 4 → ℝ) (hn : n > 1) :
@@ -613,8 +569,8 @@ lemma orbit_domain_path_connected (n : ℕ) (z : Fin n → Fin 4 → ℂ) (hz : 
 
 ### 4.2 Several Complex Variables, Malgrange–Zerner Flat-Tube Analyticity & General $n$-Dimensional Edge-of-the-Wedge Theorems
 
-- **Osgood, Malgrange–Zerner & Bochner Tube Theorems** (`src/SCVAnalysis.lean`): Separate coordinate holomorphicity on open subsets of $\mathbb{C}^N$ implies joint holomorphicity (`osgood_nd`), $N$ bounded 1D strip branches sharing a continuous real boundary glue into a holomorphic function on the octahedron tube (`malgrange_zerner_flat_tube`, localized to real cubes in `malgrange_zerner_local_cross`), and bounded 2D L-shaped tubes extend to their convex hull (`bochner_tube_theorem`).
-- **General $n$-Dimensional Analytic & Tempered Distributional Edge-of-the-Wedge** (`src/SCVAnalysis.lean`, `src/DistributionEOW.lean`, `src/VectorBHW.lean`): Continuous-boundary (`orthant_eow_extension`, `eow_all_dim`) and polynomial-growth distributional (`local_eow_of_tempered_boundary`) opposite-cone extensions in arbitrary dimension $n \in \mathbb{N}$, instantiated in $4n$ variables across Jost windows (`coneVladimirov_jost_eow_extension`).
+- **Osgood, Malgrange–Zerner & Bochner Tube Theorems** (`Math.SCV.Analysis`): Separate coordinate holomorphicity on open subsets of $\mathbb{C}^N$ implies joint holomorphicity (`osgood_nd`), $N$ bounded 1D strip branches sharing a continuous real boundary glue into a holomorphic function on the octahedron tube (`malgrange_zerner_flat_tube`, localized to real cubes in `malgrange_zerner_local_cross`), and bounded 2D L-shaped tubes extend to their convex hull (`bochner_tube_theorem`).
+- **General $n$-Dimensional Analytic & Tempered Distributional Edge-of-the-Wedge** (`Math.SCV.Analysis`, `Math.SCV.DistributionEOW`, `QFT.Wightman.BHW`): Continuous-boundary (`orthant_eow_extension`, `eow_all_dim`) and polynomial-growth distributional (`local_eow_of_tempered_boundary`) opposite-cone extensions in arbitrary dimension $n \in \mathbb{N}$, instantiated in $4n$ variables across Jost windows (`coneVladimirov_jost_eow_extension`).
 
 ```lean
 theorem osgood_nd : ∀ (N : ℕ) {U : Set (Fin N → ℂ)}, IsOpen U →
@@ -694,7 +650,7 @@ theorem coneVladimirov_jost_eow_extension
 
 ### 4.3 UV-Cutoff-Free Cone Vladimirov Extension & Locality Hierarchy
 
-- **Cone Vladimirov Extension & Locality Hierarchy** (`src/WightmanFramework.lean`): Every `PoincareCovariant` `WightmanFamily` satisfying `SpectrumCondition` admits a `TubeCovariant`, translation-invariant `TubeExtension` on $\mathcal{T}_n$, and adjacent spacelike `LocalCommutativity` implies permutation spacelike locality and Jost `WeakLocality`.
+- **Cone Vladimirov Extension & Locality Hierarchy** (`QFT.Wightman.Framework`): Every `PoincareCovariant` `WightmanFamily` satisfying `SpectrumCondition` admits a `TubeCovariant`, translation-invariant `TubeExtension` on $\mathcal{T}_n$, and adjacent spacelike `LocalCommutativity` implies permutation spacelike locality and Jost `WeakLocality`.
 
 ```lean
 noncomputable def coneVladimirovTubeExtension {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -712,7 +668,7 @@ theorem LocalCommutativity.toWeakLocality {η : ℂ} {W : WightmanFamily ι}
 
 ### 4.4 General Spinor Bargmann–Hall–Wightman & Relativistic PCT Theorems
 
-- **Spinor BHW & Relativistic PCT** (`src/VectorBHW.lean`, `src/VacuumTheory.lean`): Any `TubeCovariant` extension on $\mathcal{T}_n$ continues uniquely to $\mathcal{T}'_n$ with full $SL(2,\mathbb{C}) \times SL(2,\mathbb{C})$ covariance (`spinor_bhw_theorem`), yielding `tubePCT_iff_weakLocality` and the distributional PCT theorem `wightman_pct_of_spectrumCondition`.
+- **Spinor BHW & Relativistic PCT** (`QFT.Wightman.BHW`, `QFT.OS.Vacuum`): Any `TubeCovariant` extension on $\mathcal{T}_n$ continues uniquely to $\mathcal{T}'_n$ with full $SL(2,\mathbb{C}) \times SL(2,\mathbb{C})$ covariance (`spinor_bhw_theorem`), yielding `tubePCT_iff_weakLocality` and the distributional PCT theorem `wightman_pct_of_spectrumCondition`.
 
 ```lean
 theorem spinor_bhw_theorem (R : HolomorphicLorentzRep ι) (W : WightmanFamily ι)
@@ -738,7 +694,7 @@ theorem wightman_pct_of_spectrumCondition (R : HolomorphicLorentzRep ι) (W : Wi
 
 ### 4.5 Unconditional General-Spin Spin–Statistics Theorems
 
-- **Relativistic, Time-Ordered OS & Full-Euclidean General-Spin Spin–Statistics** (`src/VectorBHW.lean`, `src/OSReconstruction.lean`, `src/WightmanBridge.lean`): For any `(R, S)` with `R.HasSpinParity ε` ($\varepsilon \in \{\pm 1\}$, including off-diagonal $C = \gamma^0$ Dirac bispinors and general $(m_1/2, m_2/2) \oplus (m_2/2, m_1/2)$ spinor-tensors), wrong statistics ($\eta \neq \varepsilon$) forces $W_2 \equiv 0$ on the relativistic side and forces **every** $n$-point Schwinger/Wightman function ($n \ge 1$) to vanish on the OS side (`WightmanAxioms.spin_statistics`, `dirac_forwardCone_os_spin_statistics_any_nPoint`, `spinorTensorBispinor_forwardCone_os_spin_statistics_any_nPoint`).
+- **Relativistic, Time-Ordered OS & Full-Euclidean General-Spin Spin–Statistics** (`QFT.Wightman.BHW`, `QFT.OS.Reconstruction`, `QFT.OS.Bridge`): For any `(R, S)` with `R.HasSpinParity ε` ($\varepsilon \in \{\pm 1\}$, including off-diagonal $C = \gamma^0$ Dirac bispinors and general $(m_1/2, m_2/2) \oplus (m_2/2, m_1/2)$ spinor-tensors), wrong statistics ($\eta \neq \varepsilon$) forces $W_2 \equiv 0$ on the relativistic side and forces **every** $n$-point Schwinger/Wightman function ($n \ge 1$) to vanish on the OS side (`WightmanAxioms.spin_statistics`, `dirac_forwardCone_os_spin_statistics_any_nPoint`, `spinorTensorBispinor_forwardCone_os_spin_statistics_any_nPoint`).
 
 ```lean
 theorem spin_statistics_of_spectrumCondition {R : HolomorphicLorentzRep ι}
@@ -778,8 +734,8 @@ theorem ForwardConeOSReconstructedWightman.wrong_statistics_all_nPoint_eq_zero
 
 ### 4.6 Pure-Euclidean All $n$-Point Osterwalder–Schrader $\to$ Wightman Reconstruction & Full Euclidean Gluing
 
-- **Pure-Euclidean All $n$-Point Reconstruction** (`src/OSReconstruction.lean`, `src/WightmanBridge.lean`): Directly from `OSAxioms` + `OSTimeClusterDecomposition` + either `OSDampedFieldBounded` (`os_full_wightman_reconstruction`) or OS (1975) `OSLinearGrowthCondition` ($E0'$, `fullEuclid_os_generalWightman_reconstruction_of_linearGrowth`)—with zero exogenous tube or positivity assumptions—multi-time continuation `osMultiTimeH` (`exists_osMultiTimeH_growth_bound`), Malgrange–Zerner boost Ward identities, and Vladimirov positivity (`positivity_of_osAxioms_and_tube`) construct `PoincareCovariant`, `SpectrumCondition`, `GeneralWightmanAxiomsWithUniqueVacuum`, and the canonical Laplace unitary equivalence `osToWightmanLinearIsometryEquiv : P.Hilbert ≃ₗᵢ[ℂ] P.WightmanHilbertSpace` (alongside the standalone $n \le 2$ reconstruction `os_two_point_wightman_reconstruction`).
-- **$SO(4) \times S_n$ Orbit Covering, Unconditional Euclidean Gluing & Uniqueness** (`src/OSReconstruction.lean`, `src/WightmanBridge.lean`): `exists_euclidRot_perm_mem_orderedEuclidN` maps every non-coincident Euclidean configuration into `orderedEuclidN n`, yielding `fullEuclid_eq_of_eq_on_orderedEuclidN`, `wightman_unique_unconditional`, and unconditional promotion of relativistic `LocalCommutativity` to `FullEuclidOSAxioms` (`euclidExtendedTubePermLocality_of_localCommutativity`, `ForwardConeOSReconstructedWightman.toFullEuclidOSAxioms`).
+- **Pure-Euclidean All $n$-Point Reconstruction** (`QFT.OS.Reconstruction`, `QFT.OS.Bridge`): Directly from `OSAxioms` + `OSTimeClusterDecomposition` + either `OSDampedFieldBounded` (`os_full_wightman_reconstruction`) or OS (1975) `OSLinearGrowthCondition` ($E0'$, `fullEuclid_os_generalWightman_reconstruction_of_linearGrowth`)—with zero exogenous tube or positivity assumptions—multi-time continuation `osMultiTimeH` (`exists_osMultiTimeH_growth_bound`), Malgrange–Zerner boost Ward identities, and Vladimirov positivity (`positivity_of_osAxioms_and_tube`) construct `PoincareCovariant`, `SpectrumCondition`, `GeneralWightmanAxiomsWithUniqueVacuum`, and the canonical Laplace unitary equivalence `osToWightmanLinearIsometryEquiv : P.Hilbert ≃ₗᵢ[ℂ] P.WightmanHilbertSpace` (alongside the standalone $n \le 2$ reconstruction `os_two_point_wightman_reconstruction`).
+- **$SO(4) \times S_n$ Orbit Covering, Unconditional Euclidean Gluing & Uniqueness** (`QFT.OS.Reconstruction`, `QFT.OS.Bridge`): `exists_euclidRot_perm_mem_orderedEuclidN` maps every non-coincident Euclidean configuration into `orderedEuclidN n`, yielding `fullEuclid_eq_of_eq_on_orderedEuclidN`, `wightman_unique_unconditional`, and unconditional promotion of relativistic `LocalCommutativity` to `FullEuclidOSAxioms` (`euclidExtendedTubePermLocality_of_localCommutativity`, `ForwardConeOSReconstructedWightman.toFullEuclidOSAxioms`).
 
 ```lean
 noncomputable def osReconstructedWightmanFamily
@@ -852,7 +808,7 @@ theorem fullEuclid_os_generalWightman_reconstruction_of_linearGrowth
 
 ### 4.7 Constructive 4D Massive ($m > 0$) Free Klein–Gordon & Spin-1/2 Dirac QFT
 
-In `WickCombinatorics.lean`, `FreeFieldWick.lean`, and `FreeFieldFock.lean`, every Euclidean (`OSAxioms`, `FullEuclidOSAxioms`, `OSDampedFieldBounded`, `OSLinearGrowthCondition`) and Minkowski (`LocalCommutativity`, `WightmanAxiomsWithUniqueVacuum`) axiom is constructively inhabited for any $m > 0$, with exact pure-Euclidean reconstruction agreement across all $n \in \mathbb{N}$:
+In `QFT.FreeField.WickCombinatorics`, `QFT.FreeField.WickConstruction`, and `QFT.FreeField.Fock`, every Euclidean (`OSAxioms`, `FullEuclidOSAxioms`, `OSDampedFieldBounded`, `OSLinearGrowthCondition`) and Minkowski (`LocalCommutativity`, `WightmanAxiomsWithUniqueVacuum`) axiom is constructively inhabited for any $m > 0$, with exact pure-Euclidean reconstruction agreement across all $n \in \mathbb{N}$:
 
 ```lean
 theorem cross_concatRev {j k r : ℕ} (L : PartialPairing j r) (R : PartialPairing k r)
@@ -903,12 +859,12 @@ theorem freeDirac_osReconstructedWightmanFamily_eq {m : ℝ} (hm : 0 < m) :
       (freeDiracOSDampedFieldBounded hm) = freeDiracW m hm
 ```
 
-The end-to-end synthesis theorems `freeKG_grand_master` and `freeDirac_grand_master` (`src/FreeFieldFock.lean`) jointly package `FullEuclidOSAxioms`, sharp exponential OS clustering $\mathcal{O}(e^{-m\tau})$, equal-time non-coincident non-vanishing, all-$n$ OS reconstruction agreement under both `OSDampedFieldBounded` and `OSLinearGrowthCondition`, all-direction Minkowski clustering, unique vacuum, unconditional Spin–Statistics, and `¬ ZeroMomentumSpectrumCondition` (verified in [Section 8](#8-build-instructions-axiom-verification--literature-cross-reference)).
+The end-to-end synthesis theorems `freeKG_grand_master` and `freeDirac_grand_master` (`QFT.FreeField.Fock`) jointly package `FullEuclidOSAxioms`, sharp exponential OS clustering $\mathcal{O}(e^{-m\tau})$, equal-time non-coincident non-vanishing, all-$n$ OS reconstruction agreement under both `OSDampedFieldBounded` and `OSLinearGrowthCondition`, all-direction Minkowski clustering, unique vacuum, unconditional Spin–Statistics, and `¬ ZeroMomentumSpectrumCondition` (verified in [Section 8](#8-build-instructions-axiom-verification--literature-cross-reference)).
 
-### 4.8 Relativistic Haag–Ruelle Scattering, Poincaré/CPT Covariance, S-Matrix Unitarity & Euclidean Scattering Bridge (`ScatteringTheory.lean`, `PoincareScattering.lean`)
+### 4.8 Relativistic Haag–Ruelle Scattering, Poincaré/CPT Covariance, S-Matrix Unitarity & Euclidean Scattering Bridge (`QFT.Scattering.HaagRuelle`, `QFT.Scattering.Poincare`)
 
 - **Haag–Ruelle Convergence, Isometric Møller Operators & S-Matrix Unitarity**: For any non-Gaussian `IsolatedMassShellData` and pairwise `VelocityDisjoint` wavepackets, `haagRuelleChainVec D r s f t` converges strongly as $t \to \pm\infty$ at rate $\mathcal{O}((1+|t|)^{-1})$ to `haagRuelleOutVec` / `haagRuelleInVec` with exact $\eta$-symmetrized Fock inner products (`inner_haagRuelleOutVec_eq`). Dense isometric extension yields `mollerWaveOut` and `mollerWaveIn` intertwining $\mathbb{R}^4$ translations and the contraction S-matrix `scatteringOperatorCLM D` (`‖S‖ ≤ 1`), which is two-sided unitary under `WeakAsymptoticCompleteness D`.
-- **Full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Wigner–Poincaré & Antiunitary CPT Scattering Covariance (`PoincareScattering.lean`)**: `PoincareIsolatedMassShellData` lifts unitary Poincaré and antiunitary PCT operators onto both Wightman GNS (`wightmanPoincareEquiv`, `wightmanPCTEquiv`) and symmetrized Fock spaces (`symmFockPoincareEquiv`, `symmFockPCTEquiv`), proves boost-hyperplane Haag–Ruelle limit invariance, Møller Poincaré intertwining (`poincare_mollerWaveIn` / `Out`), antiunitary CPT exchange $\Theta \Omega^{\mathrm{out}} = \Omega^{\mathrm{in}} \Theta_{\mathrm{Fock}}$ (`pct_mollerWaveOut` / `In`), Kramers $\Theta^2 = U(0,-1)$, S-matrix Poincaré covariance (`scatteringOperatorCLM_comm_poincare`), CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$ (`symmFockPCTEquiv_symm_scatteringOperatorCLM_pct`), and the OS transport theorem `fullEuclid_os_poincare_pct_scattering_synthesis`.
+- **Full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Wigner–Poincaré & Antiunitary CPT Scattering Covariance (`QFT.Scattering.Poincare`)**: `PoincareIsolatedMassShellData` lifts unitary Poincaré and antiunitary PCT operators onto both Wightman GNS (`wightmanPoincareEquiv`, `wightmanPCTEquiv`) and symmetrized Fock spaces (`symmFockPoincareEquiv`, `symmFockPCTEquiv`), proves boost-hyperplane Haag–Ruelle limit invariance, Møller Poincaré intertwining (`poincare_mollerWaveIn` / `Out`), antiunitary CPT exchange $\Theta \Omega^{\mathrm{out}} = \Omega^{\mathrm{in}} \Theta_{\mathrm{Fock}}$ (`pct_mollerWaveOut` / `In`), Kramers $\Theta^2 = U(0,-1)$, S-matrix Poincaré covariance (`scatteringOperatorCLM_comm_poincare`), CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$ (`symmFockPCTEquiv_symm_scatteringOperatorCLM_pct`), and the OS transport theorem `fullEuclid_os_poincare_pct_scattering_synthesis`.
 - **Pauli Exclusion vs. Distinct-Mode Co-Occupancy & Euclidean Scattering Bridge**: Fermionic wave operators vanish on identical `(s₀, f₀)` pairs (`mollerWaveIn_two_same_eq_zero_of_fermion`) while remaining strictly non-zero for any distinct mode pair `s₁ ≠ s₂` sharing the same wavepacket `f₀` (`mollerWaveIn_two_same_wavepacket_diff_spin_ne_zero`); `fullEuclid_os_haagRuelle_scattering_synthesis` bridges `EuclidIsolatedMassShellData` directly to OS Møller operators and S-matrices.
 
 ```lean
@@ -1136,7 +1092,7 @@ theorem fullEuclid_os_poincare_pct_scattering_synthesis
 
 All four unconditional 4D $m > 0$ Euclidean scattering models instantiate `EuclidIsolatedMassShellData` and `EuclidPoincareIsolatedMassShellData` with threshold $M = 2m$, proving `AsymptoticCompleteness`, surjectivity and equality of `osMollerWaveIn` / `osMollerWaveOut`, full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré and antiunitary CPT intertwining, `scatteringOperatorCLM D = id`, Spin–Statistics on `FullEuclidOSAxioms`, non-vanishing $r$-particle asymptotic states for every $r \in \mathbb{N}$, and explicit CPT/Kramers witnesses:
 
-| 4D $m > 0$ Model | Representation `(R, S)` | $(\nu, \eta)$ | Asymptotic Space | Same-Wavepacket & CPT/Kramers Witnesses | Master Theorems (`ScatteringTheory.lean` / `PoincareScattering.lean`) |
+| 4D $m > 0$ Model | Representation `(R, S)` | $(\nu, \eta)$ | Asymptotic Space | Same-Wavepacket & CPT/Kramers Witnesses | Master Theorems (`QFT.Scattering.HaagRuelle` / `QFT.Scattering.Poincare`) |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Neutral Klein–Gordon** | `(trivialRep, trivialStarStructure)` | $(1, +1)$ | `SymmFockHilbert 1 1` | Symmetric bosonic occupancy; $\Theta^2 = U(0,-1)$ | `freeKG_euclid_scattering_master` / `freeKG_euclid_poincare_pct_master` |
 | **Charged Klein–Gordon** | `(chargedKGRep, chargedKGStarStructure)` | $(2, +1)$ | `SymmFockHilbert 2 1` | `![0, 1]` particle–antiparticle $\neq 0$; orthogonal CPT swap $\Theta \Psi_+ = \Psi_-$ | `chargedKG_euclid_scattering_master` / `chargedKG_euclid_poincare_pct_master` |
@@ -1145,11 +1101,161 @@ All four unconditional 4D $m > 0$ Euclidean scattering models instantiate `Eucli
 
 ---
 
+### 4.9 Three-Point Källén–Wightman Resolution & Four-Point Constructive Holomorphy Envelopes (`QFT.Envelope`)
+
+In `QFT.Envelope.ThreePoint.Main` (`m6_threePoint_kw58_full_resolution`) and `QFT.Envelope.Main` (`nPoint_wightman_envelope_milestone9`), the library establishes:
+
+- **Complete 3-Point Källén–Wightman Domain Resolution ($n = 3$)**: Exact identification `kw58ExplicitSet3 = kw58Domain3` as the unique domain of holomorphy extending `invariantPermutedTube3`, lifting to the configuration-space maximal domain `kw58ConfigDomain3`, equivalence with the Bros–Epstein–Glaser Riemann sheaf envelope `IsRiemannEnvelopeOfHolomorphy (permutedExtendedTube 3)`, containment of `totallySpacelike 3` with real-analyticity and Schwartz integral boundary recovery, and universal maximal-domain extension for every `(R, W, η, E)` satisfying `ExtendedTubePermLocalityAt 3 η (spinor_H_ext R W E)` (along with compact Fréchet supremum estimates in arbitrary dimension `m`).
+- **Constructive 4-Point Envelope Hierarchy ($n = 4$)**: An 8-level strict inclusion chain `invariantPermutedTube4 ⊂ m4InvExtDomain4 ⊂ m7InvExtDomain4 ⊂ m8InvExtDomain4 ⊂ m9InvExtDomain4 ⊂ kw4OuterDomain4 ⊂ (⋂ m, subtupleInv4 m ⁻¹' kw58Domain3) ⊂ invariantCutDomain4` and its configuration-space lift up to `m9ConfigExtDomain4` reaching Patch D witnesses `s1Phase4 (±29π/100)`, strictly separated from `closure threeSubtupleInv4` and `kw4OuterDomain4` (`tetThreeQuarterPi4 ∈ kw4OuterDomain4 ∧ tetThreeQuarterPi4 ∉ m9InvExtDomain4`), with full `SL(2,ℂ) × SL(2,ℂ)` spinor, translation, permutation, and PCT covariance and boundary recovery on `totallySpacelike 4`.
+
+```lean
+-- src/QFT/Envelope/ThreePoint/Main.lean
+theorem m6_threePoint_kw58_full_resolution :
+    (IsHolomorphicExtensionDomainC invariantPermutedTube3 kw58Domain3 ∧
+      kw58ExplicitSet3 = kw58Domain3 ∧
+      Provisional_Track3C_ThreePointUnivalentEnvelope ∧
+      (∀ Ω : Set (Fin 3 → ℂ),
+        IsHolomorphicExtensionDomainC invariantPermutedTube3 Ω →
+        IsDomainOfHolomorphyC Ω → Ω = kw58Domain3)) ∧
+    (IsHolomorphicExtensionDomain (permutedExtendedTube 3) kw58ConfigDomain3 ∧
+      IsDomainOfHolomorphy kw58ConfigDomain3 ∧
+      (∀ Ω : Set (Fin 3 → Fin 4 → ℂ),
+        IsHolomorphicExtensionDomain (permutedExtendedTube 3) Ω →
+        IsDomainOfHolomorphy Ω → Ω = kw58ConfigDomain3)) ∧
+    (IsRiemannEnvelopeOfHolomorphy (permutedExtendedTube 3) (sheafEnvelope 3) ∧
+      (∀ (H : RiemannHolomorphicExtension (permutedExtendedTube 3)),
+        IsRiemannEnvelopeOfHolomorphy (permutedExtendedTube 3) H →
+        Function.Injective H.domain.proj ∧
+          Set.range H.domain.proj = kw58ConfigDomain3 ∧
+          Nonempty (@Homeomorph H.domain.carrier kw58ConfigDomain3 H.domain.top _))) ∧
+    (coeReal 3 '' totallySpacelike 3 ⊆ kw58ConfigDomain3 ∧
+      (∀ α : Fin 3 → Unit,
+        AnalyticOnNhd ℂ (freeKGCutExt 1 zero_lt_one 3 α) kw58ConfigDomain3 ∧
+        Set.EqOn (freeKGCutExt 1 zero_lt_one 3 α)
+          (wightmanPermutedTubeExt trivialRep (freeKGW 1 zero_lt_one) 1
+            (freeKGTubeExtension 1 zero_lt_one) 3 α)
+          (permutedExtendedTube 3)) ∧
+      (∀ β : Fin 3 → Fin 2 ⊕ Fin 2,
+        AnalyticOnNhd ℂ (freeDiracCutExt 1 zero_lt_one 3 β) kw58ConfigDomain3 ∧
+        Set.EqOn (freeDiracCutExt 1 zero_lt_one 3 β)
+          (wightmanPermutedTubeExt diracRep (freeDiracW 1 zero_lt_one) (-1)
+            (freeDiracTubeExtension 1 zero_lt_one) 3 β)
+          (permutedExtendedTube 3)) ∧
+      (∀ {ι : Type} [Fintype ι] [DecidableEq ι]
+          (R : HolomorphicLorentzRep ι) (W : WightmanFamily ι) {η : ℂ},
+          η = 1 ∨ η = -1 →
+          ∀ (E : TubeExtension W),
+            TubeCovariant R E → TubeTranslationInvariant E →
+            ExtendedTubePermLocalityAt 3 η (spinor_H_ext R W E) →
+            ∃ F : (Fin 3 → ι) → (Fin 3 → Fin 4 → ℂ) → ℂ,
+              (∀ α : Fin 3 → ι, AnalyticOnNhd ℂ (F α) kw58ConfigDomain3) ∧
+              (∀ α : Fin 3 → ι,
+                Set.EqOn (F α) (wightmanPermutedTubeExt R W η E 3 α) (permutedExtendedTube 3)) ∧
+              (∀ α : Fin 3 → ι, ∀ z ∈ forward_tube_n 3, F α z = E.H 3 α z) ∧
+              (∀ (α : Fin 3 → ι) (G : (Fin 3 → Fin 4 → ℂ) → ℂ),
+                DifferentiableOn ℂ G kw58ConfigDomain3 →
+                Set.EqOn G (wightmanPermutedTubeExt R W η E 3 α) (permutedExtendedTube 3) →
+                Set.EqOn G (F α) kw58ConfigDomain3) ∧
+              (∀ α : Fin 3 → ι,
+                AnalyticOnNhd ℝ (fun x : Fin 3 → Fin 4 → ℝ => F α (coeReal 3 x))
+                  (totallySpacelike 3)) ∧
+              (∀ (α : Fin 3 → ι) (f : SchwartzMap (Fin 3 → Fin 4 → ℝ) ℂ),
+                HasCompactSupport (f : (Fin 3 → Fin 4 → ℝ) → ℂ) →
+                tsupport (f : (Fin 3 → Fin 4 → ℝ) → ℂ) ⊆ totallySpacelike 3 →
+                W 3 α f = ∫ x : Fin 3 → Fin 4 → ℝ, F α (coeReal 3 x) * f x))) ∧
+    (∀ (m : ℕ) (D Ω : Set (Fin m → ℂ)),
+      IsOpen D → D.Nonempty → IsHolomorphicExtensionDomainC D Ω →
+      ∀ (L : Set (Fin m → ℂ)), IsCompact L → L ⊆ Ω →
+        ∃ (K : Set (Fin m → ℂ)) (C : ℝ),
+          IsCompact K ∧ K ⊆ D ∧ 0 < C ∧
+          ∀ (f F : (Fin m → ℂ) → ℂ),
+            DifferentiableOn ℂ f D → DifferentiableOn ℂ F Ω → Set.EqOn F f D →
+            ∀ W ∈ L, ‖F W‖ ≤ C * sSup (insert 0 ((fun X => ‖f X‖) '' K)))
+
+-- src/QFT/Envelope/Main.lean (4-point strict hierarchy & Patch D witness excerpts + general spinor extension)
+theorem nPoint_wightman_envelope_milestone9 :
+    ((IsHolomorphicExtensionDomainC invariantPermutedTube3 kw58Domain3 ∧
+        kw58ExplicitSet3 = kw58Domain3 ∧
+        Provisional_Track3C_ThreePointUnivalentEnvelope ∧
+        (∀ Ω : Set (Fin 3 → ℂ),
+          IsHolomorphicExtensionDomainC invariantPermutedTube3 Ω →
+          IsDomainOfHolomorphyC Ω → Ω = kw58Domain3)) ∧
+      (IsHolomorphicExtensionDomain (permutedExtendedTube 3) kw58ConfigDomain3 ∧
+        IsDomainOfHolomorphy kw58ConfigDomain3 ∧
+        (∀ Ω : Set (Fin 3 → Fin 4 → ℂ),
+          IsHolomorphicExtensionDomain (permutedExtendedTube 3) Ω →
+          IsDomainOfHolomorphy Ω → Ω = kw58ConfigDomain3)) ∧
+      (IsRiemannEnvelopeOfHolomorphy (permutedExtendedTube 3) (sheafEnvelope 3) ∧
+        (∀ (H : RiemannHolomorphicExtension (permutedExtendedTube 3)),
+          IsRiemannEnvelopeOfHolomorphy (permutedExtendedTube 3) H →
+          Function.Injective H.domain.proj ∧
+            Set.range H.domain.proj = kw58ConfigDomain3 ∧
+            Nonempty (@Homeomorph H.domain.carrier kw58ConfigDomain3 H.domain.top _)))) ∧
+    IsHolomorphicExtensionDomainC invariantPermutedTube4 m9InvExtDomain4 ∧
+    ((∀ π : Equiv.Perm (Fin 4), ∀ W ∈ m9InvExtDomain4, permInv4 π W ∈ m9InvExtDomain4) ∧
+      (∀ W ∈ m9InvExtDomain4, conjInv4 W ∈ m9InvExtDomain4) ∧
+      (∀ {c : ℝ}, 0 < c → ∀ W ∈ m9InvExtDomain4, (c : ℂ) • W ∈ m9InvExtDomain4)) ∧
+    (invariantPermutedTube4 ⊂ m4InvExtDomain4 ∧
+      m4InvExtDomain4 ⊂ m7InvExtDomain4 ∧
+      m7InvExtDomain4 ⊂ m8InvExtDomain4 ∧
+      m8InvExtDomain4 ⊂ m9InvExtDomain4 ∧
+      m9InvExtDomain4 ⊂ kw4OuterDomain4 ∧
+      kw4OuterDomain4 ⊂ (⋂ m : Fin 4, subtupleInv4 m ⁻¹' kw58Domain3) ∧
+      (⋂ m : Fin 4, subtupleInv4 m ⁻¹' kw58Domain3) ⊂ invariantCutDomain4 ∧
+      permutedExtendedTube 4 ⊂ m4ConfigExtDomain4 ∧
+      m4ConfigExtDomain4 ⊂ m7ConfigExtDomain4 ∧
+      m7ConfigExtDomain4 ⊂ m8ConfigExtDomain4 ∧
+      m8ConfigExtDomain4 ⊂ m9ConfigExtDomain4 ∧
+      m9ConfigExtDomain4 ⊂ invariantMap4 ⁻¹' kw4OuterDomain4 ∧
+      invariantMap4 ⁻¹' kw4OuterDomain4 ⊂
+        invariantMap4 ⁻¹' (⋂ m : Fin 4, subtupleInv4 m ⁻¹' kw58Domain3) ∧
+      invariantMap4 ⁻¹' (⋂ m : Fin 4, subtupleInv4 m ⁻¹' kw58Domain3) ⊂
+        pairwiseCutDomain 4) ∧
+    (IsOpen m9ConfigExtDomain4 ∧
+      IsConnected m9ConfigExtDomain4 ∧
+      permutedExtendedTube 4 ⊆ m9ConfigExtDomain4 ∧
+      m9ConfigExtDomain4 ⊆ pairwiseCutDomain 4 ∧
+      coeReal 4 '' totallySpacelike 4 ⊆ m9ConfigExtDomain4 ∧
+      (∀ c : Fin 4 → ℂ, ∀ z ∈ m9ConfigExtDomain4,
+        (fun i => z i + c) ∈ m9ConfigExtDomain4) ∧
+      (∀ Λ : SpecialSpecialComplexLorentzGroup, ∀ z ∈ m9ConfigExtDomain4,
+        (Λ • z) ∈ m9ConfigExtDomain4) ∧
+      (∀ π : Equiv.Perm (Fin 4), ∀ z ∈ m9ConfigExtDomain4,
+        (z ∘ π) ∈ m9ConfigExtDomain4)) ∧
+    ((negRealOrthant4 ⊆ m4InvExtDomain4 ∧
+        negRealOrthant4 ⊆ m7InvExtDomain4 ∧
+        negRealOrthant4 ⊆ m8InvExtDomain4 ∧
+        negRealOrthant4 ⊆ m9InvExtDomain4) ∧
+      (s1Phase4 (29 * Real.pi / 100) ∈ m9InvExtDomain4 ∧
+        s1Phase4 (29 * Real.pi / 100) ∉ m8InvExtDomain4 ∧
+        s1Phase4 (29 * Real.pi / 100) ∉ closure invariantPermutedTube4) ∧
+      (s1Phase4 (-(29 * Real.pi / 100)) ∈ m9InvExtDomain4 ∧
+        s1Phase4 (-(29 * Real.pi / 100)) ∉ m8InvExtDomain4) ∧
+      (tetThreeQuarterPi4 ∈ kw4OuterDomain4 ∧ tetThreeQuarterPi4 ∉ m9InvExtDomain4) ∧
+      (∃ W : Fin 6 → ℂ,
+        W ∈ m9InvExtDomain4 ∧
+        W ∉ closure threeSubtupleInv4 ∧
+        (∀ π : Equiv.Perm (Fin 4),
+          permInv4 π W ∈ m9InvExtDomain4 ∧ permInv4 π W ∉ closure threeSubtupleInv4) ∧
+        Function.Injective (fun π : Equiv.Perm (Fin 4) => permInv4 π W))) ∧
+    -- Concrete 4D free KG / Dirac witnesses & general spinor extension on m9ConfigExtDomain4:
+    (∀ {m : ℝ} (hm : 0 < m), ...) ∧
+    (∀ {ι : Type} [Fintype ι] [DecidableEq ι]
+        (R : HolomorphicLorentzRep ι) (W : WightmanFamily ι) {η : ℂ},
+        η = 1 ∨ η = -1 →
+        ∀ (E : TubeExtension W),
+          TubeCovariant R E → TubeTranslationInvariant E →
+          ExtendedTubePermLocalityAt 4 η (spinor_H_ext R W E) →
+          ∃ F : (Fin 4 → ι) → (Fin 4 → Fin 4 → ℂ) → ℂ, ...)
+```
+
+---
+
 ## 5. Non-Vacuity Witnesses & No-Go Theorems
 
 Beyond positive theorems, the library proves sharp **no-go theorems** and **non-vacuity witnesses** confirming that axiom hypotheses are independent, tight, and non-trivial:
 
-1. **Strict Separation from Zero-Momentum Models & Equal-Time Non-Coincident Witnesses** (`src/FreeFieldWick.lean`):
+1. **Strict Separation from Zero-Momentum Models & Equal-Time Non-Coincident Witnesses** (`QFT.FreeField.WickConstruction`):
    Both `freeKGW` and `freeDiracW` refute `ZeroMomentumSpectrumCondition`, and both `freeKGFullS` and `freeDiracFullS` are strictly non-vanishing at `equalTimeTwoPoint r = ![0, ![0, r, 0, 0]]` ($r > 0$), which lies outside `orderedEuclidN 2` inside `nonCoincidentEuclidN 2`:
    ```lean
    theorem not_zeroMomentumSpectrumCondition_freeKGW {m : ℝ} (hm : 0 < m) :
@@ -1165,14 +1271,14 @@ Beyond positive theorems, the library proves sharp **no-go theorems** and **non-
        ∃ α : Fin 2 → Fin 2 ⊕ Fin 2, freeDiracFullS m hm 2 α (equalTimeTwoPoint r) ≠ 0
    ```
 
-2. **Chiral Weyl Star-Structure No-Go Theorems** (`src/VectorBHW.lean`, `src/OSReconstruction.lean`):
+2. **Chiral Weyl Star-Structure No-Go Theorems** (`QFT.Wightman.BHW`, `QFT.OS.Reconstruction`):
    Evaluating $C \sigma(A,B) = \overline{\sigma(\overline{B},\overline{A})} C$ at $(-1, 1)$ and $(1, -1)$ forces $-I_2 = I_2$, proving pure 2-component chiral Weyl spinors admit no self-conjugate `StarStructure`:
    ```lean
    theorem isEmpty_starStructure_leftWeylRep : IsEmpty (StarStructure leftWeylRep)
    theorem isEmpty_starStructure_rightWeylRep : IsEmpty (StarStructure rightWeylRep)
    ```
 
-3. **Lorentz Symmetry Breaking & Euclidean Bridge Obstruction at Fixed Momentum $q \neq 0$** (`src/VacuumTheory.lean`):
+3. **Lorentz Symmetry Breaking & Euclidean Bridge Obstruction at Fixed Momentum $q \neq 0$** (`QFT.OS.Vacuum`):
    Plane-wave 2-point families concentrated at $q \neq 0$ break `PoincareCovariant` and obstruct `ForwardConeOSReconstructedWightman`:
    ```lean
    theorem not_poincareCovariant_fourMomentumW {q : Fin 4 → ℝ} (hq : q ≠ 0) :
@@ -1184,7 +1290,7 @@ Beyond positive theorems, the library proves sharp **no-go theorems** and **non-
          (fourMomentumS q))
    ```
 
-4. **Wrong-Statistics Impossibility** (`src/VacuumTheory.lean`):
+4. **Wrong-Statistics Impossibility** (`QFT.OS.Vacuum`):
    ```lean
    theorem not_fermionic_weakLocality_massiveKGW {m : ℝ} (hm : 0 < m) :
        ¬ WeakLocality (-1) (massiveKGW m hm)
@@ -1193,7 +1299,7 @@ Beyond positive theorems, the library proves sharp **no-go theorems** and **non-
        ¬ WeakLocality 1 (massiveDiracW m hm)
    ```
 
-5. **Non-Vanishing $r$-Particle Scattering States & Pauli Exclusion vs. Co-Occupancy** (`src/ScatteringTheory.lean`):
+5. **Non-Vanishing $r$-Particle Scattering States & Pauli Exclusion vs. Co-Occupancy** (`QFT.Scattering.HaagRuelle`):
    `exists_disjoint_haagRuelleVec_ne_zero` constructs pairwise `VelocityDisjoint` wavepackets (`disjointBumpPacket r`) with non-zero Fock, `in`, and `out` states for every $r \in \mathbb{N}$ ($r \ge 2$ included), while concrete models witness both Pauli vanishing (`freeDirac_pauli_exclusion_in`, `chargedDirac_pauli_exclusion_in`) and distinct-mode co-occupancy (`freeDirac_two_same_wavepacket_opposite_spin_in`, `chargedKG_two_same_wavepacket_particle_antiparticle_ne_zero`, `chargedDirac_two_same_wavepacket_diff_mode_in`):
    ```lean
    theorem exists_disjoint_haagRuelleVec_ne_zero
@@ -1207,7 +1313,7 @@ Beyond positive theorems, the library proves sharp **no-go theorems** and **non-
          haagRuelleOutVec D r s f hf ≠ 0
    ```
 
-6. **Charged-Scalar CPT Particle $\leftrightarrow$ Antiparticle Orthogonal Swap & Fermionic Kramers Sign-Flip** (`src/PoincareScattering.lean`):
+6. **Charged-Scalar CPT Particle $\leftrightarrow$ Antiparticle Orthogonal Swap & Fermionic Kramers Sign-Flip** (`QFT.Scattering.Poincare`):
    In the $U(1)$ charge-eigenstate basis `chargedKGEigenModeData` on `chargedKGFullS m hm`, `osPCTEquiv` exchanges mode `0` and mode `1` into strictly orthogonal 1-particle sectors (`⟪Ψ_pos, Θ Ψ_pos⟫_ℂ = 0`, `Θ Ψ_pos ≠ Ψ_pos`), while Majorana and charged spin-1/2 Dirac models witness non-vanishing 1-particle Kramers sign-flips `Θ (Θ Ψ₁) = -Ψ₁ ≠ Ψ₁` on `OSHilbert`:
    ```lean
    theorem chargedKGEigen_fockPCT_zero {m : ℝ} (hm : 0 < m) (f : SmoothWavepacket) :
@@ -1239,15 +1345,15 @@ Beyond positive theorems, the library proves sharp **no-go theorems** and **non-
 ## 6. Key Proof Architectures & Technical Highlights
 
 ### 6.1 Orbit Path-Connectedness via Explicit Complex Lorentz Polar & Jordan Normal Forms
-In `PolarPlan.lean` and `PolarDecomposition.lean`, every $\Lambda \in SO^+(1,3;\mathbb{C})$ mapping $z \in \mathcal{T}_n$ into $\mathcal{T}_n$ is explicitly deformed to a real $R \in SO^+(1,3;\mathbb{R})$ while keeping the homotopy inside $\mathcal{T}_n$, via canonical Jordan/Givens normal forms of Minkowski-skew generators and convexity of $V^+$, then connected to $I_4$ through spatial $SO(3)$ Givens rotations and hyperbolic boosts.
+In `Math.Lorentz.PolarPlan` and `Math.Lorentz.PolarDecomposition`, every $\Lambda \in SO^+(1,3;\mathbb{C})$ mapping $z \in \mathcal{T}_n$ into $\mathcal{T}_n$ is explicitly deformed to a real $R \in SO^+(1,3;\mathbb{R})$ while keeping the homotopy inside $\mathcal{T}_n$, via canonical Jordan/Givens normal forms of Minkowski-skew generators and convexity of $V^+$, then connected to $I_4$ through spatial $SO(3)$ Givens rotations and hyperbolic boosts.
 
 ### 6.2 UV-Cutoff-Free Cone Vladimirov Extension via Schwartz Jet Factorization
-Because $e^{i \sum_k p_k \cdot z_k}$ grows exponentially outside the dual forward cone, `WightmanFramework.lean` introduces smooth cone cutoff multipliers adapted to $\overline{V^+}$, proves uniform polynomial Schwartz seminorm bounds on compact subsets of $\mathcal{T}_n$, and uses finite-order Taylor/jet vanishing with Hahn–Banach kernel annihilator arguments to establish cutoff-independence, holomorphicity, Lorentz covariance, and $t \to 0^+$ Schwartz boundary-value convergence (`coneVladimirovTubeExtension`) without any UV momentum cutoff.
+Because $e^{i \sum_k p_k \cdot z_k}$ grows exponentially outside the dual forward cone, `QFT.Wightman.Framework` introduces smooth cone cutoff multipliers adapted to $\overline{V^+}$, proves uniform polynomial Schwartz seminorm bounds on compact subsets of $\mathcal{T}_n$, and uses finite-order Taylor/jet vanishing with Hahn–Banach kernel annihilator arguments to establish cutoff-independence, holomorphicity, Lorentz covariance, and $t \to 0^+$ Schwartz boundary-value convergence (`coneVladimirovTubeExtension`) without any UV momentum cutoff.
 
 ### 6.3 Fermionic Reflection Positivity via Partial Pairings & Crossing-Number Parity
-In `WickCombinatorics.lean`, every complete chord pairing on `Fin (j + k)` factors bijectively into a reversed left partial pairing $L \in \mathrm{PartialPairing}\ j\ r$, a right partial pairing $R \in \mathrm{PartialPairing}\ k\ r$, and a bridge permutation $\sigma \in S_r$ across $t = 0$, satisfying `cross_concatRev`:
+In `QFT.FreeField.WickCombinatorics`, every complete chord pairing on `Fin (j + k)` factors bijectively into a reversed left partial pairing $L \in \mathrm{PartialPairing}\ j\ r$, a right partial pairing $R \in \mathrm{PartialPairing}\ k\ r$, and a bridge permutation $\sigma \in S_r$ across $t = 0$, satisfying `cross_concatRev`:
 $$\mathrm{cross}(\mathrm{concatRev}(L, R, \sigma)) = \mathrm{partialCross}(L) + \mathrm{partialCross}(R) + \mathrm{inv}(\sigma).$$
-This expresses both Wightman positivity and OS reflection positivity as genuine norm-squares $\| \Psi_{\mathrm{Fock}} \|_{L^2}^2 \ge 0$. Because `diracStarStructure` imposes the self-conjugate Majorana condition $C = \begin{pmatrix} 0 & I_2 \\ I_2 & 0 \end{pmatrix}$ on $(1/2,0) \oplus (0,1/2)$, the positive-frequency weight matrix has rank $\nu = 2$ (`diracModeData` on `FockHilbert 2` for 4-component Majorana–Dirac), while the 2-copy direct sum `chargedDiracModeData` in `ScatteringTheory.lean` realizes the full $\nu = 4$ electron–positron spin–charge space `FockHilbert 4`.
+This expresses both Wightman positivity and OS reflection positivity as genuine norm-squares $\| \Psi_{\mathrm{Fock}} \|_{L^2}^2 \ge 0$. Because `diracStarStructure` imposes the self-conjugate Majorana condition $C = \begin{pmatrix} 0 & I_2 \\ I_2 & 0 \end{pmatrix}$ on $(1/2,0) \oplus (0,1/2)$, the positive-frequency weight matrix has rank $\nu = 2$ (`diracModeData` on `FockHilbert 2` for 4-component Majorana–Dirac), while the 2-copy direct sum `chargedDiracModeData` in `QFT.Scattering.HaagRuelle` realizes the full $\nu = 4$ electron–positron spin–charge space `FockHilbert 4`.
 
 ### 6.4 All-Direction Lorentz Cluster Decomposition via Mass-Shell Non-Stationary Phase
 Uniqueness of the translation-invariant vacuum (`freeKGVacuumUnique`, `freeDiracVacuumUnique`) follows from cluster decay along every $a \in \mathbb{R}^4 \setminus \{0\}$. For $\mathbf{a} \neq 0$, integration by parts in $\mathbf{p}$ yields decay; for purely timelike $\mathbf{a} = 0, a^0 \neq 0$ (stationary at $\mathbf{p} = 0$), splitting into an arbitrarily small $L^1$ ball $B_\varepsilon(0)$ plus exterior non-stationary phase kills all cross-sector pairings as $t \to \infty$.
@@ -1266,10 +1372,10 @@ To handle off-diagonal star matrices such as $C = \gamma^0$ uniformly: (1) evalu
 Gaussian-regularized contour shifts prove `malgrange_zerner_flat_tube` and `malgrange_zerner_local_cross`. Interleaving damped OS field operators $\Phi_\varepsilon$ (`OSDampedFieldBounded` or `OSLinearGrowthCondition`) with the canonical holomorphic contraction semigroup $Z(\tau_k - 2\varepsilon)$ continues $\mathcal{S}_n$ to $(\mathbb{C}_+)^{n-1} \times \mathbb{R}^{3n}$ (`osMultiTimeH`). Real-analytic spatial Cauchy bounds convert Euclidean $(0,j)$-rotation Ward identities into infinitesimal Minkowski boosts that integrate to full $SL(2,\mathbb{C})$ `PoincareCovariant` and `SpectrumCondition` (`os_full_wightman_reconstruction`).
 
 ### 6.9 Truncated-Wightman-Free Haag–Ruelle Convergence & SNAG-Free Hepp Vacuum Projection
-Rather than expanding $2r$-point functions into truncated Wightman distributions $W_k^T$ or invoking SNAG's theorem, `ScatteringTheory.lean` (1) splits smeared creation operators via `velocityConeCutoff` into a compact velocity-cone core plus an $\mathcal{O}((1+|t|)^{-N})$ non-stationary phase tail, (2) commutes spacelike-separated core time derivatives $\dot{B}_j^{\mathrm{core}}(t)$ via exact `LocalCommutativity` to annihilate $\Omega$, and (3) proves an $L^1$-ergodic momentum-bump projection `hepp_subgap_vacuum_projection` collapsing finite-time sub-gap products $B_{s_1,f}(t_1)^* B_{s_2,g}(t_2)\Omega$ onto $\langle f_{s_1}, g_{s_2} \rangle_{\mathcal{H}_1} \Omega$ because $(p_g - p_f)^2 \le \frac{1}{2}m^2 < m^2$ on $\mathrm{supp}\,\chi_{m,M}$.
+Rather than expanding $2r$-point functions into truncated Wightman distributions $W_k^T$ or invoking SNAG's theorem, `QFT.Scattering.HaagRuelle` (1) splits smeared creation operators via `velocityConeCutoff` into a compact velocity-cone core plus an $\mathcal{O}((1+|t|)^{-N})$ non-stationary phase tail, (2) commutes spacelike-separated core time derivatives $\dot{B}_j^{\mathrm{core}}(t)$ via exact `LocalCommutativity` to annihilate $\Omega$, and (3) proves an $L^1$-ergodic momentum-bump projection `hepp_subgap_vacuum_projection` collapsing finite-time sub-gap products $B_{s_1,f}(t_1)^* B_{s_2,g}(t_2)\Omega$ onto $\langle f_{s_1}, g_{s_2} \rangle_{\mathcal{H}_1} \Omega$ because $(p_g - p_f)^2 \le \frac{1}{2}m^2 < m^2$ on $\mathrm{supp}\,\chi_{m,M}$.
 
 ### 6.10 Intrinsic Wigner Matrices, Boost-Hyperplane Haag–Ruelle Invariance & Antiunitary CPT Reciprocity
-To formulate Wigner–Poincaré and antiunitary CPT scattering covariance without fixing global boost sections, `PoincareScattering.lean`:
+To formulate Wigner–Poincaré and antiunitary CPT scattering covariance without fixing global boost sections, `QFT.Scattering.Poincare`:
 1. **Intrinsic Mode-Space Wigner Matrices**: Defines smooth Wigner transition matrices $D(A, p)_{s's} = \sum_\alpha \mathrm{dual\_w}_{s'}(p)_\alpha (R.\mathrm{rep}(A)\, w_s(\Lambda_A^{-1}p))_\alpha$ and mode PCT matrices $P(p)_{s's} = \sum_\alpha \mathrm{dual\_w}_{s'}(p)_\alpha (\overline{R.\sigma(-1,1)} \cdot S.C \, \overline{w_s(p)})_\alpha$ from `mode.w` and `dual_w`, establishing exact Hilbert unitarity via `positivity` and `StarStructure` identities without choosing a global $H_m^+ \to SL(2,\mathbb{C})$ section.
 2. **Boost-Hyperplane Invariance via $SL(2,\mathbb{C})$ 1-Parameter Generation**: Proves `sl2c_generated_by_upper_lower` for upper and lower triangular complex unipotent subgroups $\mathbb{C} \to SL(2,\mathbb{C})$ (`Givens`-free direct factorization) and establishes uniform `VelocityDisjoint` separation over compact parameters $u \in [0, 1]$ (`lorentz_waveOp_of_oneParam`), equating equal-time Haag–Ruelle limits $t \to \pm\infty$ with boosted-hyperplane limits and proving $U(a, A) \Omega^{\mathrm{in}/\mathrm{out}} = \Omega^{\mathrm{in}/\mathrm{out}} U_{\mathrm{Fock}}(a, A)$.
 3. **Antiunitary CPT Exchange, Kramers $\Theta^2 = U(0,-1)$ & S-Matrix Reciprocity**: Proves `wightmanPCTEquiv` sends the $t \to \pm\infty$ Haag–Ruelle chain to the time-reversed $t \to \mp\infty$ chain (`pct_mollerWaveOut` / `In`), yields Kramers sign-flip $\Theta^2 \Psi_1 = -\Psi_1$ for half-integer spin `HasSpinParity (-1)`, and derives S-matrix Poincaré covariance and antiunitary CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$.
@@ -1282,16 +1388,19 @@ The boundaries between what is **unconditionally proved today** and what relies 
 
 1. **Euclidean Domains (`orderedEuclidN n` and Full Non-Coincident `nonCoincidentEuclidN n`)**: Both time-ordered `OSAxioms` and full non-coincident `FullEuclidOSAxioms` on $\mathbb{R}^{4n}_{\neq}$ are unconditionally connected via $SO(4) \times S_n$ covering, uniqueness from `orderedEuclidN n`, full-Euclidean Spin–Statistics, and general $n$-point gluing from relativistic `LocalCommutativity`, and constructively inhabited by all four 4D $m > 0$ free models.
 2. **Pure-Euclidean All $n$-Point OS Reconstruction**: Canonical C\*-functional-calculus contraction semigroups, multi-time continuation `osMultiTimeH`, Malgrange–Zerner boost Ward identities, and canonical Laplace unitary equivalence $\mathcal{H}_{\mathrm{OS}} \simeq_{\mathbb{C}} \mathcal{H}_W$ reconstruct full relativistic Wightman QFT across all $n \in \mathbb{N}$ directly from `OSAxioms` + `OSTimeClusterDecomposition` + either `OSDampedFieldBounded` or OS (1975) `OSLinearGrowthCondition` ($E0'$), with zero exogenous tube or positivity inputs. Constructing non-Gaussian interacting 2D/3D models ($P(\phi)_2$, $\mathrm{Yukawa}_2$, $\phi^4_3$) remains future work.
-3. **Spin–Statistics (Self-Conjugate vs. Pure Chiral Weyl Fields)**: $\eta = \varepsilon$ is proved unconditionally on both Wightman and OS sides for every `(R, S)` with `R.HasSpinParity ε`. Single 2-component chiral Weyl spinors admit no `StarStructure` (`isEmpty_starStructure_leftWeylRep` / `rightWeylRep`); for pure chiral two-point functions on $\mathcal{T}_n$, `OSReconstruction.lean` proves Clebsch–Gordan origin-antisymmetry Spin–Statistics under non-vanishing at $z_0 = z_1$.
+3. **Spin–Statistics (Self-Conjugate vs. Pure Chiral Weyl Fields)**: $\eta = \varepsilon$ is proved unconditionally on both Wightman and OS sides for every `(R, S)` with `R.HasSpinParity ε`. Single 2-component chiral Weyl spinors admit no `StarStructure` (`isEmpty_starStructure_leftWeylRep` / `rightWeylRep`); for pure chiral two-point functions on $\mathcal{T}_n$, `QFT.OS.Reconstruction` proves Clebsch–Gordan origin-antisymmetry Spin–Statistics under non-vanishing at $z_0 = z_1$.
 4. **Edge-of-the-Wedge, Malgrange–Zerner & Tube Continuation Scope**: General $N$-D Osgood and Malgrange–Zerner theorems and general $n$-D continuous and polynomial-growth distributional EOW theorems hold unconditionally in arbitrary dimension; single-tube convex-envelope continuation is proved for bounded 2D L-shaped domains (`bochner_tube_theorem`), while general unbounded codimension Bochner/Epstein hull theorems remain future SCV extensions.
-5. **Modern `ForwardConeSpectrumCondition` vs. Legacy `ZeroMomentumSpectrumCondition`**: Early stepping-stone definitions in `WightmanFramework.lean` / `OSReconstruction.lean` include `ZeroMomentumSpectrumCondition`; all physical theorems and 4D $m > 0$ models use the UV-cutoff-free relativistic `SpectrumCondition` (`ForwardConeSpectrumCondition`).
-6. **Relativistic Haag–Ruelle Scattering & Concrete 4D Model Boundaries (`ScatteringTheory.lean`, `PoincareScattering.lean`)**:
+5. **Modern `ForwardConeSpectrumCondition` vs. Legacy `ZeroMomentumSpectrumCondition`**: Early stepping-stone definitions in `QFT.Wightman.Framework` / `QFT.OS.Reconstruction` include `ZeroMomentumSpectrumCondition`; all physical theorems and 4D $m > 0$ models use the UV-cutoff-free relativistic `SpectrumCondition` (`ForwardConeSpectrumCondition`).
+6. **Relativistic Haag–Ruelle Scattering & Concrete 4D Model Boundaries (`QFT.Scattering.HaagRuelle`, `QFT.Scattering.Poincare`)**:
    - **General Interacting Engine vs. $S = \mathbf{1}$ in 4D Free Models**: All core theorems (`tendsto_haagRuelleChainVec_atTop`/`atBot`, Fock inner products, `mollerWaveIn`/`Out`, `scatteringOperatorCLM`, Poincaré/CPT intertwining, and S-matrix unitarity/reciprocity under `WeakAsymptoticCompleteness`) hold for **arbitrary non-Gaussian `IsolatedMassShellData` / `PoincareIsolatedMassShellData`** without Wick-factorization assumptions ($W_4^T \neq 0$ and continuum above $M > m$ allowed). Because spacetime is fixed to $3+1$ (`Fin 4 → ℝ`), where constructing any Wightman/OS QFT with $S \neq \mathbf{1}$ remains open, all four unconditional concrete models are free Wick fields with `AsymptoticCompleteness`, $\Omega^{\mathrm{in}} = \Omega^{\mathrm{out}}$, and $S = \mathbf{1}$.
    - **Particle Content (Neutral/Majorana & Charged Doublets; Single Isolated Mass)**: Both neutral/Majorana fields (`freeKG` $\nu = 1$, 4-component Majorana–Dirac `freeDirac` $\nu = 2$) and $U(1)$-charged particle–antiparticle doublets via `directSumRep` (`chargedKG` $\nu = 2$, `chargedDirac` $\nu = 4$) are instantiated for a single lowest isolated mass hyperboloid $H_m^+$ below $M > m$ (multi-mass species require tensor-product Fock extensions).
-   - **Full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré Covariance & Antiunitary CPT**: Wave operators and S-matrices intertwine both $\mathbb{R}^4$ translations and homogeneous $SL(2,\mathbb{C})$ transformations via intrinsic Wigner transition matrices and boost-hyperplane Haag–Ruelle invariance (`PoincareScattering.lean`), alongside antiunitary CPT exchange $\Theta \Omega^{\mathrm{out}} = \Omega^{\mathrm{in}} \Theta_{\mathrm{Fock}}$, Kramers $\Theta^2 = U(0,-1)$, and S-matrix CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$ under `contDiff_w`, `hC_cov`, `R.HasSpinParity η`, and `OnShellPCT`.
+   - **Full $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré Covariance & Antiunitary CPT**: Wave operators and S-matrices intertwine both $\mathbb{R}^4$ translations and homogeneous $SL(2,\mathbb{C})$ transformations via intrinsic Wigner transition matrices and boost-hyperplane Haag–Ruelle invariance (`QFT.Scattering.Poincare`), alongside antiunitary CPT exchange $\Theta \Omega^{\mathrm{out}} = \Omega^{\mathrm{in}} \Theta_{\mathrm{Fock}}$, Kramers $\Theta^2 = U(0,-1)$, and S-matrix CPT reciprocity $\Theta_{\mathrm{Fock}}^{-1} S \Theta_{\mathrm{Fock}} = S^\dagger$ under `contDiff_w`, `hC_cov`, `R.HasSpinParity η`, and `OnShellPCT`.
    - **Explicit Mass-Shell Mode/Dual-Mode Inputs & Composite Bound States**: `IsolatedMassShellData` takes `C_shell`, `mode`, smooth full-rank `dual_w`, and `twoPoint_shell` as explicit inputs rather than deriving Källén–Lehmann shell measures via SNAG. Because single-field smearings need not span composite bound-state sectors, `mollerWaveIn`/`Out` are isometric embeddings (`→ₗᵢ[ℂ]`) and `WeakAsymptoticCompleteness` / `AsymptoticCompleteness` remain explicit `Prop` hypotheses.
    - **Hybrid Structure of `EuclidIsolatedMassShellData`**: `EuclidIsolatedMassShellData` (and `EuclidPoincareIsolatedMassShellData`) pairs pure Euclidean OS axioms and `OSLinearGrowthCondition` with `massGap` and `twoPoint_shell` stated on `osReconstructedWightmanFamily_of_linearGrowth` (all unconditionally discharged in the four concrete models).
    - **Dense Isometric Extension & LSZ Scope**: Overlapping-velocity and general $L^2(\mathbb{R}^3)$ states are defined via continuous isometric extension from pairwise `VelocityDisjoint` $C_c^\infty(\mathbb{R}^3)$ states following Reed–Simon Theorem XI.109; time-ordered Green's function LSZ reduction formulas lie outside the current scope.
+7. **$n$-Point Holomorphy Envelopes ($n = 3$ Full KW58 Resolution vs. $n = 4$ Constructive M9 Hierarchy)**:
+   - For $n = 3$, univalence and maximality of the Källén–Wightman domain (`kw58ConfigDomain3`) and its equivalence with the Bros–Epstein–Glaser sheaf envelope `IsRiemannEnvelopeOfHolomorphy` are completely resolved (`QFT.m6_threePoint_kw58_full_resolution`).
+   - For $n = 4$, `QFT.nPoint_wightman_envelope_milestone9` constructs an 8-level strict envelope hierarchy strictly extending `permutedExtendedTube 4` through `m9ConfigExtDomain4` (reaching Patch D witnesses `s1Phase4 (±29π/100)` inside `invariantMap4 ⁻¹' kw4OuterDomain4`), while full exact characterization of the global $n \ge 4$ envelope of holomorphy remains open.
 
 ---
 
@@ -1299,22 +1408,24 @@ The boundaries between what is **unconditionally proved today** and what relies 
 
 ### Prerequisites & Building
 
-Install [`elan`](https://github.com/leanprover/elan) (which selects `leanprover/lean4:v4.32.2` from `lean-toolchain`), fetch the Mathlib cache, and build:
+Install [`elan`](https://github.com/leanprover/elan) (which selects `leanprover/lean4:v4.36.0` from `lean-toolchain`), fetch the Mathlib cache, and build both Lake libraries (`defaultTargets = ["Math", "QFT"]`):
 
 ```bash
 lake exe cache get
 lake build
 ```
 
-Individual layer targets can also be built directly:
+Individual libraries or layer entry points can also be built directly:
 
 ```bash
-lake build PolarDecomposition Lightcone                  # Layer I: Complex Lorentz & Jost
-lake build SCVAnalysis DistributionEOW                   # Layer II: SCV & General n-D Distributional EOW
-lake build WightmanFramework VectorBHW                   # Layer III: Cone Vladimirov, Spinor BHW & PCT
-lake build OSReconstruction VacuumTheory WightmanBridge  # Layer IV: OS & Wightman Axioms
-lake build WickCombinatorics FreeFieldWick FreeFieldFock # Layer V: 4D m > 0 Free KG & Dirac
-lake build ScatteringTheory PoincareScattering           # Layer VI: Haag–Ruelle Scattering, Poincaré/CPT & OS Bridge
+lake build Math                             # Pure Math library (Math.Lorentz, Math.SCV; 0 QFT imports)
+lake build QFT                              # Full QFT library (Layers III–VII)
+lake build QFT.Wightman.BHW                 # Layer III: Cone Vladimirov, Spinor BHW & PCT
+lake build QFT.OS.Bridge                    # Layer IV: OS & Wightman Axioms
+lake build QFT.FreeField.Fock               # Layer V: 4D m > 0 Free KG & Dirac
+lake build QFT.Scattering.Poincare          # Layer VI: Haag–Ruelle Scattering, Poincaré/CPT & OS Bridge
+lake build QFT.Envelope.ThreePoint.Main     # Layer VII (n=3): Full KW58 Resolution
+lake build QFT.Envelope.Main                # Layer VII (n=3,4): Full Envelope Hierarchy
 ```
 
 ### Reproducible Kernel Axiom Verification
@@ -1323,7 +1434,8 @@ To verify directly in the Lean 4 kernel that the flagship theorems depend exclus
 
 ```bash
 lake env lean --stdin <<'EOF'
-import PoincareScattering
+import Math
+import QFT
 
 #print axioms Geometry.jost_theorem
 #print axioms Geometry.PolarDecomposition.orbit_domain_path_connected
@@ -1415,6 +1527,8 @@ import PoincareScattering
 #print axioms QFT.chargedKG_euclid_poincare_pct_master
 #print axioms QFT.freeDirac_euclid_poincare_pct_master
 #print axioms QFT.chargedDirac_euclid_poincare_pct_master
+#print axioms QFT.m6_threePoint_kw58_full_resolution
+#print axioms QFT.nPoint_wightman_envelope_milestone9
 EOF
 ```
 
@@ -1427,12 +1541,13 @@ Every `#print axioms` query outputs:
 
 | Classical Result & Primary Reference | Formalized Lean 4 Counterpart |
 | :--- | :--- |
-| **Bargmann, Hall & Wightman (1957)**, *Nuovo Cimento* **5**, 1–31 — Single-valued analytic continuation from $\mathcal{T}_n$ to $\mathcal{T}'_n$ | `orbit_domain_path_connected` (`PolarDecomposition.lean`), `bhw_theorem` (`AnalyticContinuation.lean`), `spinor_bhw_theorem` (`VectorBHW.lean`) |
-| **Jost (1957 / 1965)**, *The General Theory of Quantized Fields*, Ch. IV — Real points of $\mathcal{T}'_n$, equivalence of PCT and Weak Locality | `jost_theorem` (`Lightcone.lean`), `tubePCT_iff_weakLocality` (`VacuumTheory.lean`), `wightman_pct_of_spectrumCondition` (`VectorBHW.lean`) |
-| **Bogoliubov, Vladimirov & Epstein (1958 / 1960)**, *J. Math. Phys.* **1**, 524–531 — General $n$-dimensional analytic & tempered distributional Edge-of-the-Wedge theorem | `orthant_eow_extension` & `eow_all_dim` (`SCVAnalysis.lean`), `local_eow_of_continuous_boundary` & `local_eow_of_tempered_boundary` (`DistributionEOW.lean`), `coneVladimirov_jost_eow_extension` (`VectorBHW.lean`) |
-| **Malgrange & Zerner (1961) / Komatsu (1966)**, *Séminaire Schwartz* & *J. Fac. Sci. Univ. Tokyo* — Flattened-tube & separate real-analyticity convex-hull continuation | `osgood_nd`, `malgrange_zerner_flat_tube` & `malgrange_zerner_local_cross` (`SCVAnalysis.lean`) |
-| **Streater & Wightman (1964)**, *PCT, Spin and Statistics, and All That*, Ch. 2–4 — Tempered Wightman axioms, GNS reconstruction, Spin–Statistics, cluster uniqueness | `WightmanFramework.lean`, `spin_statistics_of_spectrumCondition` (`VectorBHW.lean`), `WightmanAxioms` & `WightmanAxiomsWithUniqueVacuum` (`WightmanBridge.lean`) |
-| **Vladimirov (1979)**, *Methods of the Theory of Generalized Functions* — Laplace transform of tempered distributions supported in dual cones | `coneVladimirovTubeExtension`, `coneVladimirov_tubeCovariant` (`WightmanFramework.lean`), `coneVladimirov_hasPolynomialTubeGrowth_forward` & `coneVladimirov_hasBoundaryValue_forward` (`VectorBHW.lean`) |
-| **Osterwalder & Schrader (1973, 1975)**, *Commun. Math. Phys.* **31**, 83–112 & **42**, 281–305 — Reflection positivity, multi-time contraction semigroup, factorial-power linear growth ($E0'$), pure-Euclidean all $n$-point reconstruction & full non-coincident Euclidean gluing | `OSAxioms`, `FullEuclidOSAxioms`, `OSDampedFieldBounded`, `OSLinearGrowthCondition`, `osMultiTimeH`, `euclidExtendedTubePermLocality_of_localCommutativity` (`OSReconstruction.lean`), `osReconstructedWightmanFamily`, `os_full_wightman_reconstruction`, `fullEuclid_os_generalWightman_reconstruction_of_linearGrowth` (`WightmanBridge.lean`) |
-| **Glimm & Jaffe (1987)**, *Quantum Physics: A Functional Integral Point of View*, Ch. 6 — Free bosonic/fermionic Euclidean & Minkowski fields, damped Fock field bounds & mass gap $e^{-m\tau}$ | `WickCombinatorics.lean`, `FreeFieldWick.lean`, `freeKGOSDampedFieldBounded`, `freeDiracOSDampedFieldBounded`, `freeKGOSLinearGrowthCondition`, `freeDiracOSLinearGrowthCondition`, `freeKG_grand_master` & `freeDirac_grand_master` (`FreeFieldFock.lean`) |
-| **Haag (1958), Ruelle (1962), Hepp (1965) & Reed–Simon (1979)**, *Commun. Math. Phys.* **1**, 35–69; *Methods of Modern Mathematical Physics III*, §XI.16 — Asymptotic Haag–Ruelle states, Fock inner products, $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré & antiunitary CPT covariance, S-matrix unitarity & CPT reciprocity, spin–statistics, and Pauli exclusion | `IsolatedMassShellData`, `EuclidIsolatedMassShellData`, `hepp_subgap_vacuum_projection`, `tendsto_haagRuelleChainVec_atTop` / `atBot`, `mollerWaveIn` / `Out`, `scatteringOperatorCLM_adjoint_comp_self`, `fullEuclid_os_haagRuelle_scattering_synthesis`, `freeKG/chargedKG/freeDirac/chargedDirac_euclid_scattering_master` (`ScatteringTheory.lean`); `PoincareIsolatedMassShellData`, `EuclidPoincareIsolatedMassShellData`, `poincare_mollerWaveIn` / `Out`, `pct_mollerWaveIn` / `Out`, `scatteringOperatorCLM_comm_poincare`, `symmFockPCTEquiv_symm_scatteringOperatorCLM_pct`, `fullEuclid_os_poincare_pct_scattering_synthesis`, `chargedKGEigen_exists_os_particle_antiparticle_swap`, `freeDirac_exists_os_oneParticle_kramers_neg`, `freeKG/chargedKG/freeDirac/chargedDirac_euclid_poincare_pct_master` (`PoincareScattering.lean`) |
+| **Bargmann, Hall & Wightman (1957)**, *Nuovo Cimento* **5**, 1–31 — Single-valued analytic continuation from $\mathcal{T}_n$ to $\mathcal{T}'_n$ | `orbit_domain_path_connected` (`Math.Lorentz.PolarDecomposition`), `bhw_theorem` (`QFT.Wightman.ExtendedTube`), `spinor_bhw_theorem` (`QFT.Wightman.BHW`) |
+| **Jost (1957 / 1965)**, *The General Theory of Quantized Fields*, Ch. IV — Real points of $\mathcal{T}'_n$, equivalence of PCT and Weak Locality | `jost_theorem` (`Math.Lorentz.Lightcone`), `tubePCT_iff_weakLocality` (`QFT.OS.Vacuum`), `wightman_pct_of_spectrumCondition` (`QFT.Wightman.BHW`) |
+| **Bogoliubov, Vladimirov & Epstein (1958 / 1960)**, *J. Math. Phys.* **1**, 524–531 — General $n$-dimensional analytic & tempered distributional Edge-of-the-Wedge theorem | `orthant_eow_extension` & `eow_all_dim` (`Math.SCV.Analysis`), `local_eow_of_continuous_boundary` & `local_eow_of_tempered_boundary` (`Math.SCV.DistributionEOW`), `coneVladimirov_jost_eow_extension` (`QFT.Wightman.BHW`) |
+| **Malgrange & Zerner (1961) / Komatsu (1966)**, *Séminaire Schwartz* & *J. Fac. Sci. Univ. Tokyo* — Flattened-tube & separate real-analyticity convex-hull continuation | `osgood_nd`, `malgrange_zerner_flat_tube` & `malgrange_zerner_local_cross` (`Math.SCV.Analysis`) |
+| **Streater & Wightman (1964)**, *PCT, Spin and Statistics, and All That*, Ch. 2–4 — Tempered Wightman axioms, GNS reconstruction, Spin–Statistics, cluster uniqueness | `QFT.Wightman.Framework`, `spin_statistics_of_spectrumCondition` (`QFT.Wightman.BHW`), `WightmanAxioms` & `WightmanAxiomsWithUniqueVacuum` (`QFT.OS.Bridge`) |
+| **Vladimirov (1979)**, *Methods of the Theory of Generalized Functions* — Laplace transform of tempered distributions supported in dual cones | `coneVladimirovTubeExtension`, `coneVladimirov_tubeCovariant` (`QFT.Wightman.Framework`), `coneVladimirov_hasPolynomialTubeGrowth_forward` & `coneVladimirov_hasBoundaryValue_forward` (`QFT.Wightman.BHW`) |
+| **Osterwalder & Schrader (1973, 1975)**, *Commun. Math. Phys.* **31**, 83–112 & **42**, 281–305 — Reflection positivity, multi-time contraction semigroup, factorial-power linear growth ($E0'$), pure-Euclidean all $n$-point reconstruction & full non-coincident Euclidean gluing | `OSAxioms`, `FullEuclidOSAxioms`, `OSDampedFieldBounded`, `OSLinearGrowthCondition`, `osMultiTimeH`, `euclidExtendedTubePermLocality_of_localCommutativity` (`QFT.OS.Reconstruction`), `osReconstructedWightmanFamily`, `os_full_wightman_reconstruction`, `fullEuclid_os_generalWightman_reconstruction_of_linearGrowth` (`QFT.OS.Bridge`) |
+| **Glimm & Jaffe (1987)**, *Quantum Physics: A Functional Integral Point of View*, Ch. 6 — Free bosonic/fermionic Euclidean & Minkowski fields, damped Fock field bounds & mass gap $e^{-m\tau}$ | `QFT.FreeField.WickCombinatorics`, `QFT.FreeField.WickConstruction`, `freeKGOSDampedFieldBounded`, `freeDiracOSDampedFieldBounded`, `freeKGOSLinearGrowthCondition`, `freeDiracOSLinearGrowthCondition`, `freeKG_grand_master` & `freeDirac_grand_master` (`QFT.FreeField.Fock`) |
+| **Haag (1958), Ruelle (1962), Hepp (1965) & Reed–Simon (1979)**, *Commun. Math. Phys.* **1**, 35–69; *Methods of Modern Mathematical Physics III*, §XI.16 — Asymptotic Haag–Ruelle states, Fock inner products, $SL(2,\mathbb{C}) \ltimes \mathbb{R}^4$ Poincaré & antiunitary CPT covariance, S-matrix unitarity & CPT reciprocity, spin–statistics, and Pauli exclusion | `IsolatedMassShellData`, `EuclidIsolatedMassShellData`, `hepp_subgap_vacuum_projection`, `tendsto_haagRuelleChainVec_atTop` / `atBot`, `mollerWaveIn` / `Out`, `scatteringOperatorCLM_adjoint_comp_self`, `fullEuclid_os_haagRuelle_scattering_synthesis`, `freeKG/chargedKG/freeDirac/chargedDirac_euclid_scattering_master` (`QFT.Scattering.HaagRuelle`); `PoincareIsolatedMassShellData`, `EuclidPoincareIsolatedMassShellData`, `poincare_mollerWaveIn` / `Out`, `pct_mollerWaveIn` / `Out`, `scatteringOperatorCLM_comm_poincare`, `symmFockPCTEquiv_symm_scatteringOperatorCLM_pct`, `fullEuclid_os_poincare_pct_scattering_synthesis`, `chargedKGEigen_exists_os_particle_antiparticle_swap`, `freeDirac_exists_os_oneParticle_kramers_neg`, `freeKG/chargedKG/freeDirac/chargedDirac_euclid_poincare_pct_master` (`QFT.Scattering.Poincare`) |
+| **Källén & Wightman (1958) / Bros, Epstein & Glaser (1967)**, *Mat. Fys. Skr. Dan. Vid. Selsk.* **1**, No. 6; *Commun. Math. Phys.* **6**, 77–100 — 3-point envelope of holomorphy, univalence of Riemann envelopes, and $n = 4$ constructive analyticity extensions | `kw58Domain3`, `kw58ConfigDomain3`, `IsRiemannEnvelopeOfHolomorphy`, `m6_threePoint_kw58_full_resolution` (`QFT.Envelope.ThreePoint.Main`); `m9InvExtDomain4`, `m9ConfigExtDomain4`, `kw4OuterDomain4`, `nPoint_wightman_envelope_milestone9` (`QFT.Envelope.Main`) |
