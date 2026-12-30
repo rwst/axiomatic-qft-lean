@@ -788,7 +788,7 @@ theorem osgood_nd : ∀ (N : ℕ) {U : Set (Fin N → ℂ)}, IsOpen U →
             deriv (fun w => f (Function.update (frL p) 0 w)) (frL p 0)) p₀ :=
         hc0.comp frL.continuous.continuousAt
       have h_smul : Continuous (fun c : ℂ => (1 : ℂ →L[ℂ] ℂ).smulRight c) :=
-        (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
+        (ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
       exact h_smul.continuousAt.comp hc_comp
     have cf₂ : ContinuousAt ↿f₂ p₀ := by
       have h_eq_fn : (↿f₂ : ℂ × (Fin N → ℂ) → (Fin N → ℂ) →L[ℂ] ℂ) =
@@ -807,7 +807,7 @@ theorem osgood_nd : ∀ (N : ℕ) {U : Set (Fin N → ℂ)}, IsOpen U →
         hcj.comp frL.continuous.continuousAt
       have h_smul : Continuous
           (fun c : ℂ => (ContinuousLinearMap.proj j : (Fin N → ℂ) →L[ℂ] ℂ).smulRight c) :=
-        (ContinuousLinearMap.smulRightL ℂ (Fin N → ℂ) ℂ
+        (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (Fin N → ℂ) ℂ
           (ContinuousLinearMap.proj j)).continuous
       exact (h_smul.continuousAt.comp hc_comp).tendsto
     have h_strict := hasStrictFDerivAt_uncurry_coprod (f := fun x y => f' (x, y)) df₁ df₂ cf₁ cf₂

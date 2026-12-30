@@ -696,7 +696,7 @@ lemma osgood_2d {U : Set (ℂ × ℂ)} (hU : IsOpen U)
   have cf₁ : ContinuousAt ↿f₁ p := by
     have hc := continuousAt_partial_deriv_of_continuous_of_analytic hU f h_cont h_holo_x p hp
     have h_smul : Continuous (fun c : ℂ => (1 : ℂ →L[ℂ] ℂ).smulRight c) :=
-      (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
+      (ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
     exact h_smul.continuousAt.comp hc
   have cf₂ : ContinuousAt ↿f₂ p := by
     let f_symm : ℂ × ℂ → ℂ := fun v => f (v.2, v.1)
@@ -708,7 +708,7 @@ lemma osgood_2d {U : Set (ℂ × ℂ)} (hU : IsOpen U)
     have hc2 : ContinuousAt (fun v : ℂ × ℂ => deriv (fun w => f (v.1, w)) v.2) p :=
       hc.comp continuous_swap.continuousAt
     have h_smul : Continuous (fun c : ℂ => (1 : ℂ →L[ℂ] ℂ).smulRight c) :=
-      (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
+      (ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
     exact h_smul.continuousAt.comp hc2
   have h_strict := hasStrictFDerivAt_uncurry_coprod (f := fun x y => f (x, y)) df₁ df₂ cf₁ cf₂
   exact h_strict.hasFDerivAt.differentiableAt.differentiableWithinAt
@@ -740,7 +740,7 @@ lemma continuousOn_fderiv_of_differentiableOn_fin2_cf1 {U' : Set (ℂ × ℂ)} (
   intro p hp
   have hc := continuousAt_partial_deriv_of_continuous_of_analytic hU' f' h_cont h_holo_x p hp
   have h_smul : Continuous (fun c : ℂ => (1 : ℂ →L[ℂ] ℂ).smulRight c) :=
-    (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
+    (ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
   exact (h_smul.continuousAt.comp hc).continuousWithinAt
 
 lemma continuousOn_fderiv_of_differentiableOn_fin2_cf2 {U' : Set (ℂ × ℂ)} (hU' : IsOpen U')
@@ -758,7 +758,7 @@ lemma continuousOn_fderiv_of_differentiableOn_fin2_cf2 {U' : Set (ℂ × ℂ)} (
   have hc2 : ContinuousAt (fun v : ℂ × ℂ => deriv (fun w => f' (v.1, w)) v.2) p :=
     hc.comp continuous_swap.continuousAt
   have h_smul : Continuous (fun c : ℂ => (1 : ℂ →L[ℂ] ℂ).smulRight c) :=
-    (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
+    (ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous
   exact (h_smul.continuousAt.comp hc2).continuousWithinAt
 
 lemma continuousOn_fderiv_of_differentiableOn_fin2_df1 {U' : Set (ℂ × ℂ)} (hU' : IsOpen U')
