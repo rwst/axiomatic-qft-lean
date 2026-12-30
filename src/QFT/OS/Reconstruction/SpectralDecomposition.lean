@@ -1,12 +1,16 @@
-import QFT.Wightman.BHW
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Topology.Algebra.LinearMapCompletion
-import QFT.OS.Reconstruction.EtaParity
+module
+
+public import QFT.Wightman.BHW
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Topology.Algebra.LinearMapCompletion
+public import QFT.OS.Reconstruction.EtaParity
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.PolarDecomposition MeasureTheory Filter Topology Matrix
@@ -660,6 +664,7 @@ theorem euclidSpectralTwoPoint_osConcatPoint_one_one_eq_star_mul
       star (laplaceExp E (x 0 0 : ℂ)) * laplaceExp E (y 0 0 : ℂ) := by
   rw [euclidSpectralTwoPoint_osConcatPoint_one_one, ← laplaceExp_star]
   congr 2
+  simp
 
 theorem euclidSpectralTwoPoint_sesquilinear_eq_norm_sq
     (E : ℝ) (m : ℕ) (c : Fin m → ℂ) (x : Fin m → Fin 1 → Fin 4 → ℝ) :

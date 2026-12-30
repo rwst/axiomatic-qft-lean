@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib.Analysis.Distribution.TemperedDistribution
-import Mathlib.Topology.Sets.Opens
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Math.SCV.Analysis
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.Normed.Group.Tannery
-import Math.SCV.DistributionEOW.EpsteinLocal
+module
+
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.Distribution.TemperedDistribution
+public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Math.SCV.Analysis
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Math.SCV.DistributionEOW.EpsteinLocal
+
+@[expose] public section
 
 open Set TopologicalSpace ContinuousLinearMap QFT MeasureTheory Metric Complex Analysis
 open scoped Distributions Manifold NNReal ContDiff

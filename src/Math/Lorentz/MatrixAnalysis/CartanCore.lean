@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Algebra.Star.UnitaryStarAlgAut
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Math.Lorentz.Minkowski
-import Math.Lorentz.Spinor
-import Math.Lorentz.MatrixAnalysis.JordanNormal
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Algebra.Star.UnitaryStarAlgAut
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Topology.Instances.Complex
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.Spinor
+public import Math.Lorentz.MatrixAnalysis.JordanNormal
+
+@[expose] public section
 
 open Matrix
 open scoped ComplexOrder Norms.Operator

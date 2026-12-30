@@ -1,15 +1,19 @@
-import Mathlib
-import Math.Lorentz.Spinor
-import Math.Lorentz.Minkowski
-import Math.Lorentz.MatrixAnalysis
-import Math.Lorentz.MatrixExp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Math.Lorentz.Polar.HermitianJordan
+module
+
+public import Mathlib
+public import Math.Lorentz.Spinor
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.MatrixAnalysis
+public import Math.Lorentz.MatrixExp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Math.Lorentz.Polar.HermitianJordan
+
+@[expose] public section
 
 open Complex Matrix Geometry Geometry.SpinorTopology Geometry.MatrixAnalysis
 open scoped Matrix ComplexOrder

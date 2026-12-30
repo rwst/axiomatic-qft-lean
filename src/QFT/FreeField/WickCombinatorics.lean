@@ -1,4 +1,8 @@
-import QFT.Wightman.Framework
+module
+
+public import QFT.Wightman.Framework
+
+@[expose] public section
 
 namespace QFT
 

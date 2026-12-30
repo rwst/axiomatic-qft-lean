@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Basic.Complex.Basic
-import Math.Lorentz.Minkowski
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Basic.Complex.Basic
+public import Math.Lorentz.Minkowski
+
+@[expose] public section
 
 namespace Geometry
 

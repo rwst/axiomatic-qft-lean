@@ -1,12 +1,16 @@
-import QFT.Wightman.BHW
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Topology.Algebra.LinearMapCompletion
-import QFT.OS.Reconstruction.SpectralMeasure
+module
+
+public import QFT.Wightman.BHW
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Topology.Algebra.LinearMapCompletion
+public import QFT.OS.Reconstruction.SpectralMeasure
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.PolarDecomposition MeasureTheory Filter Topology Matrix
@@ -543,7 +547,7 @@ lemma nonCoincidentEuclidN_euclidRotN {n : ℕ} {x : Fin n → Fin 4 → ℝ}
   have h2 := congrArg (euclidRotApply U⁻¹ V⁻¹) h1
   rwa [euclidRotApply_inv_self, euclidRotApply_inv_self] at h2
 
-private lemma alignPosTimeMatrix_mem_su2 {v : Fin 4 → ℝ} (hv : v ≠ 0) :
+lemma alignPosTimeMatrix_mem_su2 {v : Fin 4 → ℝ} (hv : v ≠ 0) :
     (-(Complex.I / (Real.sqrt (euclidInner v v) : ℂ))) • vec_to_spinor (wickEmbed v) ∈
       Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   let r : ℝ := Real.sqrt (euclidInner v v)
@@ -1646,19 +1650,19 @@ private lemma complexSpatialSwapMatRing_mulVec {K : Type*} [CommRing K]
 def complexSpatialSwapMat (c : ℂ) (e₁ e₂ e₃ : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
   complexSpatialSwapMatRing c (e₁ : ℂ) (e₂ : ℂ) (e₃ : ℂ)
 
-private lemma complexSpatialSwapMat_mul_inv {e₁ e₂ e₃ : ℝ}
+lemma complexSpatialSwapMat_mul_inv {e₁ e₂ e₃ : ℝ}
     (he : e₁ ^ 2 + e₂ ^ 2 + e₃ ^ 2 = 1) :
     complexSpatialSwapMat Complex.I e₁ e₂ e₃ *
       complexSpatialSwapMat (-Complex.I) e₁ e₂ e₃ = 1 :=
   complexSpatialSwapMatRing_mul_inv Complex.I_sq (by exact_mod_cast he)
 
-private lemma complexSpatialSwapMat_inv_mul {e₁ e₂ e₃ : ℝ}
+lemma complexSpatialSwapMat_inv_mul {e₁ e₂ e₃ : ℝ}
     (he : e₁ ^ 2 + e₂ ^ 2 + e₃ ^ 2 = 1) :
     complexSpatialSwapMat (-Complex.I) e₁ e₂ e₃ *
       complexSpatialSwapMat Complex.I e₁ e₂ e₃ = 1 :=
   complexSpatialSwapMatRing_inv_mul Complex.I_sq (by exact_mod_cast he)
 
-private lemma complexSpatialSwapMat_lorentz {e₁ e₂ e₃ : ℝ}
+lemma complexSpatialSwapMat_lorentz {e₁ e₂ e₃ : ℝ}
     (he : e₁ ^ 2 + e₂ ^ 2 + e₃ ^ 2 = 1) :
     (complexSpatialSwapMat Complex.I e₁ e₂ e₃)ᵀ * minkowskiMetric *
       complexSpatialSwapMat Complex.I e₁ e₂ e₃ = minkowskiMetric := by
@@ -1668,7 +1672,7 @@ private lemma complexSpatialSwapMat_lorentz {e₁ e₂ e₃ : ℝ}
   rw [h_eta]
   exact complexSpatialSwapMatRing_lorentz Complex.I_sq (by exact_mod_cast he)
 
-private lemma complexSpatialSwapMat_det {e₁ e₂ e₃ : ℝ}
+lemma complexSpatialSwapMat_det {e₁ e₂ e₃ : ℝ}
     (he : e₁ ^ 2 + e₂ ^ 2 + e₃ ^ 2 = 1) :
     (complexSpatialSwapMat Complex.I e₁ e₂ e₃).det = 1 := by
   have heC : (e₁ : ℂ) ^ 2 + (e₂ : ℂ) ^ 2 + (e₃ : ℂ) ^ 2 = 1 := by exact_mod_cast he

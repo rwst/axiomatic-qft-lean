@@ -1,7 +1,11 @@
-import QFT.Wightman.Framework
-import QFT.Wightman.ExtendedTube
-import Math.SCV.DistributionEOW
-import Math.SCV.HolomorphicExtension
+module
+
+public import QFT.Wightman.Framework
+public import QFT.Wightman.ExtendedTube
+public import Math.SCV.DistributionEOW
+public import Math.SCV.HolomorphicExtension
+
+@[expose] public section
 
 namespace QFT
 

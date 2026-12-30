@@ -1,19 +1,23 @@
-import Math.Lorentz.Minkowski
-import Math.Lorentz.RealGivens
-import Math.Lorentz.Spinor
-import Math.Lorentz.PolarPlan
-import Math.Lorentz.MatrixAnalysis
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Math.Lorentz.Lightcone
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Math.Lorentz.Polar.PrincipalSquareRoot
+module
+
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.RealGivens
+public import Math.Lorentz.Spinor
+public import Math.Lorentz.PolarPlan
+public import Math.Lorentz.MatrixAnalysis
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Topology.Instances.Complex
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Math.Lorentz.Lightcone
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Math.Lorentz.Polar.PrincipalSquareRoot
+
+@[expose] public section
 
 namespace Geometry.PolarDecomposition
 open Complex Matrix Geometry Geometry.SpinorTopology Geometry.RealGivens Geometry.MatrixAnalysis
@@ -444,6 +448,8 @@ lemma forward_tube_n_iff_posDef_im_spinor (n : ℕ) (z : Fin n → Fin 4 → ℂ
   intro hi
   rw [← posDef_vec_to_spinor_iff]
   congr! 2
+  funext k
+  exact Complex.ofReal_neg _
 
 lemma exp_iM_preserves_tube_aux (n : ℕ) (M : RealLorentzLieAlgebra)
     (P : SpecialLinearGroup (Fin 2) ℂ)

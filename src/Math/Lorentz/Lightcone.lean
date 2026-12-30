@@ -1,2 +1,6 @@
-import Math.Lorentz.Lightcone.Cone
-import Math.Lorentz.Lightcone.ComplexBoost
+module
+
+public import Math.Lorentz.Lightcone.Cone
+public import Math.Lorentz.Lightcone.ComplexBoost
+
+@[expose] public section

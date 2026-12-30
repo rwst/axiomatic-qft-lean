@@ -1,20 +1,24 @@
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Defs
-import Math.Lorentz.Spinor
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
+module
+
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+public import Math.Lorentz.Spinor
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+
+@[expose] public section
 
 open scoped Matrix
 open Matrix

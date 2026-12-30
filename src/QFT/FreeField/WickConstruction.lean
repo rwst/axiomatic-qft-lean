@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Pi
-import QFT.FreeField.WickCombinatorics
-import QFT.OS.Vacuum
+module
+
+public import Mathlib.MeasureTheory.Integral.Pi
+public import QFT.FreeField.WickCombinatorics
+public import QFT.OS.Vacuum
+
+@[expose] public section
 
 open scoped ComplexConjugate Topology BigOperators Matrix
 open Geometry Geometry.MatrixAnalysis Geometry.PolarDecomposition MeasureTheory Filter Complex
@@ -1747,9 +1751,14 @@ lemma fourier_twoPoint_sup_seminorm_bound :
       (Finset.sum_nonneg (fun ij _ => apply_nonneg
         (schwartzSeminormFamily ℝ (EuclideanSpace ℝ (Fin 2 × Fin 4)) ℂ ij)
         (minkowskiFourierSchwartzCLM 2 h)))
-      (fun ij hij => Finset.single_le_sum (fun m _ => apply_nonneg
-        (schwartzSeminormFamily ℝ (EuclideanSpace ℝ (Fin 2 × Fin 4)) ℂ m)
-        (minkowskiFourierSchwartzCLM 2 h)) hij)
+      (fun ij hij => (SchwartzMap.seminorm_le_bound ℂ ij.1 ij.2 (minkowskiFourierSchwartzCLM 2 h)
+        (apply_nonneg (SchwartzMap.seminorm ℝ ij.1 ij.2) (minkowskiFourierSchwartzCLM 2 h))
+        (SchwartzMap.le_seminorm ℝ ij.1 ij.2 (minkowskiFourierSchwartzCLM 2 h))).trans
+        (Finset.single_le_sum (f := fun m => schwartzSeminormFamily ℝ
+          (EuclideanSpace ℝ (Fin 2 × Fin 4)) ℂ m (minkowskiFourierSchwartzCLM 2 h))
+          (fun m _ => apply_nonneg
+            (schwartzSeminormFamily ℝ (EuclideanSpace ℝ (Fin 2 × Fin 4)) ℂ m)
+            (minkowskiFourierSchwartzCLM 2 h)) hij))
   have h2 :
       ((s.sup (schwartzSeminormFamily ℝ (Fin 2 → Fin 4 → ℝ) ℂ)) h) ≤
         ∑ kl ∈ s, SchwartzMap.seminorm ℝ kl.1 kl.2 h :=

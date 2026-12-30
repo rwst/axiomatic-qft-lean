@@ -1,12 +1,16 @@
-import QFT.Wightman.BHW
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Topology.Algebra.LinearMapCompletion
-import QFT.OS.Reconstruction.ChiralDoubleStar
+module
+
+public import QFT.Wightman.BHW
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Topology.Algebra.LinearMapCompletion
+public import QFT.OS.Reconstruction.ChiralDoubleStar
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.PolarDecomposition MeasureTheory Filter Topology Matrix
@@ -719,7 +723,7 @@ lemma integral_jostProductSchwartz_eq (j k : ℕ) :
   rw [h_eq, integral_split_rev_mul j k
     (fun y => (starRingEnd ℂ) (jostSchwartz j y))
     (fun z => jostSchwartz k z)]
-  congr 1
+  simp only [star_jostSchwartz_apply]
 
 @[simp]
 lemma star_integral_jostSchwartz (n : ℕ) :

@@ -1,6 +1,10 @@
-import Math.SCV.DistributionEOW.SmoothTest
-import Math.SCV.DistributionEOW.EpsteinLocal
-import Math.SCV.DistributionEOW.BoundaryValue
-import Math.SCV.DistributionEOW.TemperedBridge
-import Math.SCV.DistributionEOW.OrthantBoundary
-import Math.SCV.DistributionEOW.TemperedEOW
+module
+
+public import Math.SCV.DistributionEOW.SmoothTest
+public import Math.SCV.DistributionEOW.EpsteinLocal
+public import Math.SCV.DistributionEOW.BoundaryValue
+public import Math.SCV.DistributionEOW.TemperedBridge
+public import Math.SCV.DistributionEOW.OrthantBoundary
+public import Math.SCV.DistributionEOW.TemperedEOW
+
+@[expose] public section

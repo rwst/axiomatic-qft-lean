@@ -1,12 +1,16 @@
-import QFT.Wightman.BHW
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Topology.Algebra.LinearMapCompletion
-import QFT.OS.Reconstruction.FlatTubeBridge
+module
+
+public import QFT.Wightman.BHW
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Topology.Algebra.LinearMapCompletion
+public import QFT.OS.Reconstruction.FlatTubeBridge
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.PolarDecomposition MeasureTheory Filter Topology Matrix

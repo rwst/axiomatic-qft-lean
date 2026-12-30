@@ -1,19 +1,23 @@
-import Math.Lorentz.Minkowski
-import Math.Lorentz.Givens
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Algebra.Group.Matrix
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic
+module
+
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.Givens
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Algebra.Group.Matrix
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Geometry
 
@@ -1289,10 +1293,10 @@ namespace Geometry.SpinorTopology
 
 open Matrix Set Complex Topology Matrix.SpecialLinearGroup
 
-private lemma sl2c_lower_det (z : ℂ) : (!![1, (0:ℂ); z, 1] : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
+lemma sl2c_lower_det (z : ℂ) : (!![1, (0:ℂ); z, 1] : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
   simp [det_fin_two]
 
-private lemma sl2c_upper_det (z : ℂ) : (!![1, z; (0:ℂ), 1] : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
+lemma sl2c_upper_det (z : ℂ) : (!![1, z; (0:ℂ), 1] : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
   simp [det_fin_two]
 
 lemma sl2c_joined_one_lower (z : ℂ) :

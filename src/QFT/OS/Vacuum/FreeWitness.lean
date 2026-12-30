@@ -1,4 +1,8 @@
-import QFT.OS.Reconstruction
+module
+
+public import QFT.OS.Reconstruction
+
+@[expose] public section
 
 namespace QFT
 

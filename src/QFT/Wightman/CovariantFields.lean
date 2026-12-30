@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Distribution.TemperedDistribution
-import Mathlib.Algebra.MvPolynomial.Eval
-import Math.Lorentz.Minkowski
-import Math.Lorentz.Spinor
-import Math.Lorentz.MatrixAnalysis
+module
+
+public import Mathlib.Analysis.Distribution.TemperedDistribution
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.Spinor
+public import Math.Lorentz.MatrixAnalysis
+
+@[expose] public section
 
 namespace QFT
 

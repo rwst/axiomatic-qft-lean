@@ -1,11 +1,15 @@
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Real.Sqrt
-import Math.Lorentz.Minkowski
-import Mathlib.Topology.Basic
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.Basic
-import Math.Lorentz.Lightcone.Cone
+module
+
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Real.Sqrt
+public import Math.Lorentz.Minkowski
+public import Mathlib.Topology.Basic
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Basic
+public import Math.Lorentz.Lightcone.Cone
+
+@[expose] public section
 
 namespace Geometry
 open Set Matrix Complex

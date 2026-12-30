@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Real.Sqrt
-import Math.Lorentz.Minkowski
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Math.Lorentz.Minkowski
+
+@[expose] public section
 
 open Matrix Set Real Geometry
 

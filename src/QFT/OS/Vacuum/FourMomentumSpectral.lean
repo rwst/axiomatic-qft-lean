@@ -1,5 +1,9 @@
-import QFT.OS.Reconstruction
-import QFT.OS.Vacuum.FreeWitness
+module
+
+public import QFT.OS.Reconstruction
+public import QFT.OS.Vacuum.FreeWitness
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.MatrixAnalysis Geometry.PolarDecomposition

@@ -1,27 +1,31 @@
-import QFT.Wightman.CovariantFields
-import Math.Lorentz.Minkowski
-import Math.Lorentz.Lightcone
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Analytic.Within
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Analysis.Distribution.TemperateGrowth
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-import QFT.Wightman.Framework.VladimirovBounds
+module
+
+public import QFT.Wightman.CovariantFields
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.Lightcone
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Analytic.Within
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.Fourier.Inversion
+public import Mathlib.Analysis.Distribution.TemperateGrowth
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import QFT.Wightman.Framework.VladimirovBounds
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.MatrixAnalysis Geometry.SpinorTopology MeasureTheory Filter Topology Matrix

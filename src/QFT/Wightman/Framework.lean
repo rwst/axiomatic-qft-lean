@@ -1,5 +1,9 @@
-import QFT.Wightman.Framework.Axioms
-import QFT.Wightman.Framework.HadamardCutoff
-import QFT.Wightman.Framework.VladimirovBounds
-import QFT.Wightman.Framework.VladimirovAnalytic
-import QFT.Wightman.Framework.TranslationAndLocality
+module
+
+public import QFT.Wightman.Framework.Axioms
+public import QFT.Wightman.Framework.HadamardCutoff
+public import QFT.Wightman.Framework.VladimirovBounds
+public import QFT.Wightman.Framework.VladimirovAnalytic
+public import QFT.Wightman.Framework.TranslationAndLocality
+
+@[expose] public section

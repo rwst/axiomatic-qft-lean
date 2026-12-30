@@ -1,5 +1,9 @@
-import QFT.OS.Reconstruction
-import QFT.OS.Vacuum.OneParticleSpace
+module
+
+public import QFT.OS.Reconstruction
+public import QFT.OS.Vacuum.OneParticleSpace
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.MatrixAnalysis Geometry.PolarDecomposition

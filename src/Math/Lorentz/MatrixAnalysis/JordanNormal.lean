@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Algebra.Star.UnitaryStarAlgAut
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Math.Lorentz.Minkowski
-import Math.Lorentz.Spinor
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Algebra.Star.UnitaryStarAlgAut
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Topology.Instances.Complex
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Math.Lorentz.Minkowski
+public import Math.Lorentz.Spinor
+
+@[expose] public section
 
 open Matrix
 open scoped ComplexOrder Norms.Operator
@@ -289,7 +293,7 @@ lemma exp_of_nilpotent3 {n : Type*} [Fintype n] [DecidableEq n] (N : Matrix n n 
   have c2 : ((2⁻¹ : ℚ) • N ^ 2) = (1 / 2 : ℂ) • N ^ 2 := by
     ext i j
     have : ((2⁻¹ : ℚ) : ℂ) = 1 / 2 := by norm_num
-    calc ((2⁻¹ : ℚ) • N ^ 2) i j = (2⁻¹ : ℚ) * (N ^ 2) i j := rfl
+    calc ((2⁻¹ : ℚ) • N ^ 2) i j = (2⁻¹ : ℚ) * (N ^ 2) i j := by rw [Matrix.smul_apply, Rat.smul_def]
       _ = ((2⁻¹ : ℚ) : ℂ) * (N ^ 2) i j := by simp
       _ = (1 / 2 : ℂ) * (N ^ 2) i j := by rw [this]
       _ = ((1 / 2 : ℂ) • N ^ 2) i j := rfl

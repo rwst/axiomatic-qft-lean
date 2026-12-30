@@ -1,8 +1,12 @@
-import QFT.Wightman.Framework
-import QFT.Wightman.ExtendedTube
-import Math.SCV.DistributionEOW
-import Math.SCV.HolomorphicExtension
-import QFT.Wightman.BHW.SpinorContinuation
+module
+
+public import QFT.Wightman.Framework
+public import QFT.Wightman.ExtendedTube
+public import Math.SCV.DistributionEOW
+public import Math.SCV.HolomorphicExtension
+public import QFT.Wightman.BHW.SpinorContinuation
+
+@[expose] public section
 
 namespace QFT
 open Geometry Geometry.MatrixAnalysis

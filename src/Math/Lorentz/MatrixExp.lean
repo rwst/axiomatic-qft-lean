@@ -1,4 +1,8 @@
-import Math.Lorentz.MatrixAnalysis
+module
+
+public import Math.Lorentz.MatrixAnalysis
+
+@[expose] public section
 
 open Matrix
 open scoped ComplexOrder Norms.Operator
