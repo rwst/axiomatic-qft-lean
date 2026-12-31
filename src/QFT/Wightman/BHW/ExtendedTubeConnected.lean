@@ -383,7 +383,8 @@ theorem schwartzCutoffSeq_tendsto (n : ℕ) (f : SchwartzMap (Fin n → Fin 4 �
           change schwartzCutoffSeq n f k y - f y = 0
           rw [schwartzCutoffSeq_apply, h_one, one_mul, sub_self]
         rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_ev m).eq_of_nhds,
-            iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero]
+            iteratedFDeriv_fun_zero]
+        simp only [norm_zero, mul_zero]
         exact mul_nonneg hC_nonneg (inv_nonneg.mpr hk_pos.le)
       · push Not at hx
         let g : (Fin n → Fin 4 → ℝ) → ℂ :=

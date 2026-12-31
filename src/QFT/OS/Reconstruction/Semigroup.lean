@@ -563,7 +563,8 @@ lemma inner_cfcCpow_shift_eq_semigroup {T : ℝ≥0 → (H →L[ℂ] H)}
     · simp; ring
     · simp
   let t₁₂ : ℝ≥0 := ⟨2 * z.re + δ₁ + δ₂, by positivity⟩
-  have ht₁₂_pos : 0 < t₁₂ := Subtype.mk_lt_mk.mpr (by positivity)
+  have ht₁₂_pos : 0 < t₁₂ :=
+    NNReal.coe_pos.mp (show (0 : ℝ) < 2 * z.re + δ₁ + δ₂ by positivity)
   rw [inner_cfcCpow_adjoint (T 1) (z + (δ₁ : ℂ))]
   change ⟪x, ((cfcCpow (T 1) (star (z + (δ₁ : ℂ)))).comp (cfcCpow (T 1) (z + (δ₂ : ℂ)))) x⟫_ℂ = _
   rw [← cfcCpow_add (hpos 1) hw₁_star hw₂, h_sum]
@@ -906,7 +907,7 @@ theorem semigroupRightHalfPlane_fix {T : ℝ≥0 → (H →L[ℂ] H)}
         · simp
       rw [h_sum]
       let t₂ : ℝ≥0 := ⟨2 * w.re, by positivity⟩
-      have ht₂ : 0 < t₂ := Subtype.mk_lt_mk.mpr (by positivity)
+      have ht₂ : 0 < t₂ := NNReal.coe_pos.mp (show (0 : ℝ) < 2 * w.re by positivity)
       have h_eq := semigroup_eq_cfcCpow_of_pos hadd hpos hnorm1 hcont ht₂
       change ⟪Ω, cfcCpow (T 1) ((t₂ : ℝ) : ℂ) Ω⟫_ℂ = ⟪Ω, Ω⟫_ℂ
       rw [← h_eq, hfix t₂]
@@ -931,7 +932,7 @@ theorem semigroupRightHalfPlane_fix {T : ℝ≥0 → (H →L[ℂ] H)}
           ⟪Ω, cfcCpow (T 1) (s : ℂ) Ω⟫_ℂ - ⟪Ω, Ω⟫_ℂ = 0 := by
         intro s hs
         let ts : ℝ≥0 := ⟨s, hs.le⟩
-        have hts : 0 < ts := Subtype.mk_lt_mk.mpr hs
+        have hts : 0 < ts := NNReal.coe_pos.mp hs
         change ⟪Ω, cfcCpow (T 1) ((ts : ℝ) : ℂ) Ω⟫_ℂ - ⟪Ω, Ω⟫_ℂ = 0
         rw [← semigroup_eq_cfcCpow_of_pos hadd hpos hnorm1 hcont hts, hfix ts, sub_self]
       have h_freq : ∃ᶠ u in 𝓝[≠] (1 : ℂ),

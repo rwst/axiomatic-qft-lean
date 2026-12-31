@@ -545,7 +545,7 @@ noncomputable def vacHilbertLinearIsometryEquiv
     OSHilbert (vacOSData R S) ≃ₗᵢ[ℂ] ℂ where
   toFun Φ := ⟪osVacuum (vacOSData R S), Φ⟫_ℂ
   map_add' Φ₁ Φ₂ := inner_add_right _ Φ₁ Φ₂
-  map_smul' c Φ := by simp
+  map_smul' c Φ := by simp [inner_smul_right]
   invFun c := c • osVacuum (vacOSData R S)
   left_inv Φ := (vacHilbert_eq_smul_osVacuum R S Φ).symm
   right_inv c := by
@@ -1292,17 +1292,17 @@ noncomputable def orthogonalTwoLinearIsometryEquiv
   toFun Φ := WithLp.toLp 2 ![⟪e₀, Φ⟫_ℂ, ⟪e₁, Φ⟫_ℂ]
   map_add' x y := by
     ext i
-    fin_cases i <;> simp
+    fin_cases i <;> simp [inner_add_right]
   map_smul' c x := by
     ext i
-    fin_cases i <;> simp
+    fin_cases i <;> simp [inner_smul_right]
   invFun v := v.ofLp 0 • e₀ + v.ofLp 1 • e₁
   left_inv Φ := (h_span Φ).symm
   right_inv v := by
     ext i
     fin_cases i
-    · simp [h01, hn0]
-    · simp [h10, hn1]
+    · simp [h01, hn0, inner_add_right, inner_smul_right]
+    · simp [h10, hn1, inner_add_right, inner_smul_right]
   norm_map' Φ := by
     rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
     change Real.sqrt (‖⟪e₀, Φ⟫_ℂ‖ ^ 2 + ‖⟪e₁, Φ⟫_ℂ‖ ^ 2) = ‖Φ‖

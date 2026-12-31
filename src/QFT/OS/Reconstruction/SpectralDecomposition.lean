@@ -1862,7 +1862,7 @@ noncomputable def innerRightCLM (y : OSHilbert D) : OSHilbert D →L[ℂ] ℂ :=
   LinearMap.mkContinuous
     { toFun := fun w => ⟪y, w⟫_ℂ
       map_add' := fun u v => inner_add_right y u v
-      map_smul' := fun c w => by simp }
+      map_smul' := fun c w => by simp [inner_smul_right] }
     ‖y‖
     (fun w => norm_inner_le_norm (𝕜 := ℂ) y w)
 

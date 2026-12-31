@@ -886,7 +886,6 @@ lemma tsupport_dirDerivIter_subset {n : ℕ} (θ' : Fin n → ℝ) (ψ : (Fin n 
     exact image_eq_zero_of_notMem_tsupport hw
   have h_ifd : iteratedFDeriv ℝ m ψ u = 0 := by
     rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_ev m).self_of_nhds, iteratedFDeriv_fun_zero]
-    rfl
   apply hu
   dsimp [dirDerivIter]
   rw [h_ifd]

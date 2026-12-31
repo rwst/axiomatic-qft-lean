@@ -2353,7 +2353,7 @@ theorem fourMomentumOSSpectralDecomposition_twoPointTubePropagator_oneParticle_e
   rw [(fourMomentumOSSpectralDecomposition hq0).twoPointTubePropagator_eq_sum_spectralTwoPointTube,
       Fin.sum_univ_two, osSpatialTranslate_fourMomentumOneParticle]
   dsimp [fourMomentumOSSpectralDecomposition]
-  simp [mul_comm]
+  simp [mul_comm, inner_smul_right]
 
 @[simp]
 theorem fourMomentumOSSpectralDecomposition_twoPointTubePropagator_oneParticle_zero_eq
